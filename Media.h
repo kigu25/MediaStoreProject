@@ -1,5 +1,6 @@
 #pragma once
 #include <string>
+#include <sstream>
 using namespace std;
 
 class Media {
@@ -18,7 +19,7 @@ public:
 	string getTitle() const;
 	string getGenre() const;
 
-	virtual string toString() = 0;
+	virtual string toString() const = 0;
 
 
 
