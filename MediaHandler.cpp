@@ -97,11 +97,19 @@ bool MediaHandler::removeMedia(int mediaID)
 
 void MediaHandler::listAllMedia() const
 {
+    for (int i = 0; i < nrOfMedia; i++)
+    {
+        cout << pMedia[i]->toString();
+    }
 }
 
-string MediaHandler::getInfoAboutMedia(int mediaID)
+void MediaHandler::getInfoAboutMedia(int mediaID) const
 {
-    return string();
+   int index = getIndexForMedia(mediaID);
+   if (index >= 0 )
+   {
+       cout << pMedia[index]->toString();
+   }
 }
 
 void MediaHandler::expandArray()

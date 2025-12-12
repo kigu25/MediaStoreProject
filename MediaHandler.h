@@ -22,7 +22,7 @@ public:
 	bool removeMedia(int mediaID);
 
 	void listAllMedia() const;
-	string getInfoAboutMedia(int mediaID);
+	void getInfoAboutMedia(int mediaID) const;
 
 private:
 
