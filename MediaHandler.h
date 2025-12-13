@@ -13,6 +13,7 @@ public:
 	void setCapacity(int capacity);
 	int getCapacity() const;
 	int getIndexForMedia(int mediaID) const;
+	int getNrOfMedia() const;
 
 
 	int generateMediaID();

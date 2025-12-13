@@ -45,6 +45,11 @@ int MediaHandler::getIndexForMedia(int mediaID) const
     return -1;
 }
 
+int MediaHandler::getNrOfMedia() const
+{
+    return this->nrOfMedia;
+}
+
 int MediaHandler::generateMediaID()
 {
     return 0;
@@ -72,6 +77,7 @@ bool MediaHandler::addMedia(Media* newMedia)
     }
 
     pMedia[nrOfMedia] = newMedia;
+    this->nrOfMedia += 1;
     return true;
 }
 
