@@ -15,8 +15,8 @@ int main() {
 	MediaHandler handler1(20);
 
 	cout << handler1.getCapacity() << endl;
-	handler1.addMedia(new AudioBook("Clean Code", "Robert C. Martin", "Programming", 780, 99));
-	handler1.addMedia(new AudioBook("Clean Code", "Robert C. Martin", "Programming", 780, 6));
+	handler1.addMedia(new AudioBook("Clean Code", "Robert C. Martin", "Programming", 780));
+	handler1.addMedia(new AudioBook("Clean Code", "Robert C. Martin", "Programming", 780));
 	handler1.addMedia(new AudioBook("Clean Code", "Robert C. Martin", "Programming", 780));
 	handler1.addMedia(new AudioBook("Clean Code", "Robert C. Martin", "Programming", 780));
 	handler1.addMedia(new AudioBook("Clean Code", "Robert C. Martin", "Programming", 780));

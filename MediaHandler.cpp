@@ -56,7 +56,7 @@ int MediaHandler::generateMediaID()
 
     int randomNum = rand() % 300; 
     
-    return randomNum;
+    return randomNum+1;
 }
 
 bool MediaHandler::mediaExists(int mediaID) const
@@ -71,8 +71,6 @@ bool MediaHandler::mediaExists(int mediaID) const
     return false;
 }
 
-
-
 bool MediaHandler::addMedia(Media* newMedia)
 {
     if (nrOfMedia > capacity) // Checking if we need to expand array.
@@ -81,7 +79,12 @@ bool MediaHandler::addMedia(Media* newMedia)
     }
     if (newMedia->getMediaID() == 0) // If no ID was given for obect, genereate one.
     {
-        newMedia->setMediaID(generateMediaID());
+        int newID = generateMediaID();
+        while (mediaExists(newID) == true)
+        {
+            newID = generateMediaID();
+        }
+        newMedia->setMediaID(newID);
     }
 
     pMedia[nrOfMedia] = newMedia;
@@ -91,7 +94,6 @@ bool MediaHandler::addMedia(Media* newMedia)
 
 bool MediaHandler::removeMedia(int mediaID)
 {
- 
     int index = getIndexForMedia(mediaID);
 
     if (index >= 0)
