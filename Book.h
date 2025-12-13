@@ -5,7 +5,7 @@ class Book : public Media {
 
 public:
 
-	Book(string title, string author, string genre, int nrOfPages, int mediaID);
+	Book(string title, string author, string genre, int nrOfPages, int mediaID = 0);
 	Book();
 	~Book();
 

@@ -7,7 +7,7 @@ class Movie : public Media{
 
 public:
 
-	Movie(string title, string director, string genre, int playTime, int mediaID);
+	Movie(string title, string director, string genre, int playTime, int mediaID = 0);
 	Movie();
 	~Movie();
 

@@ -79,7 +79,7 @@ bool MediaHandler::addMedia(Media* newMedia)
     {
         expandArray();
     }
-    
+    newMedia->setMediaID(generateMediaID());
 
     pMedia[nrOfMedia] = newMedia;
     this->nrOfMedia += 1;

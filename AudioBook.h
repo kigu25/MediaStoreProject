@@ -5,7 +5,7 @@ class AudioBook : public Media {
 
 public:
 
-	AudioBook(string title, string author, string genre, int playTime, int mediaID);
+	AudioBook(string title, string author, string genre, int playTime, int mediaID = 0);
 	AudioBook();
 	~AudioBook();
 
