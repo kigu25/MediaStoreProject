@@ -6,7 +6,7 @@
 
 
 int main() {
-
+	srand(time(NULL)); // Seeding for the random-function
 
 	Media* movie1 = new Movie("Batman arkham", "Sefton Hill", "Action", 122, 1);
 	Media* Book1 = new Book("The Pragmatic Programmer", "Andrew Hunt & David Thomas", "Programming", 352, 101);
@@ -26,7 +26,7 @@ int main() {
 	handler1.addMedia(AudioBook6);
 	
 
-
+	
 
 	return 0;
 }
