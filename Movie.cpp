@@ -39,7 +39,7 @@ string Movie::getDirector() const
 string Movie::toString() const
 {
     stringstream ss;
-    ss << this->getTitle() << " genre: " << this->getGenre() << " director: " << this->director << " " <<
+    ss << this->getTitle() << " director:" << this->director << " genre:" << this->getGenre() << " " <<
         this->getPlayTime() << "min ID:" << this->getMediaID() << endl;;
 
 
