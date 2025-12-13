@@ -16,20 +16,21 @@ int main() {
 	Media* AudioBook5 = new AudioBook("Clean Code", "Robert C. Martin", "Programming", 780);
 	Media* AudioBook6 = new AudioBook("Clean Code", "Robert C. Martin", "Programming", 780);
 	Media* AudioBook7 = new AudioBook("Clean Code", "Robert C. Martin", "Programming", 780);
+	Media* AudioBook8 = new AudioBook("Clean Code", "Robert C. Martin", "Programming", 780, 6);
 
 
 
-	MediaHandler handler1(10);
-
+	MediaHandler handler1(20);
+	cout << handler1.getCapacity() << endl;
 	handler1.addMedia(AudioBook2);
 	handler1.addMedia(AudioBook3);
 	handler1.addMedia(AudioBook4);
 	handler1.addMedia(AudioBook5);
 	handler1.addMedia(AudioBook6);
 	handler1.addMedia(AudioBook7);
+	handler1.addMedia(AudioBook8);
 
 
-	handler1.listAllMedia();
 	cout << handler1.getCapacity() << endl;
 	
 

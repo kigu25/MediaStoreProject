@@ -102,7 +102,7 @@ bool MediaHandler::removeMedia(int mediaID)
 
         this->nrOfMedia -= 1;
 
-        if (capacity / 2 < nrOfMedia) // Checking if we can shrink array to save memory.
+        if (capacity / 2 > nrOfMedia) // Checking if we can shrink array to save memory.
         {
             shrinkArray();
         }
