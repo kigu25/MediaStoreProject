@@ -31,6 +31,7 @@ private:
 	int capacity;
 
 	void expandArray();
+	void shrinkArray();
 
 	Media** pMedia = nullptr;
 

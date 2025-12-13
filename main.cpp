@@ -19,16 +19,18 @@ int main() {
 
 
 
-
-	MediaHandler handler1(30);
+	MediaHandler handler1(10);
 
 	handler1.addMedia(AudioBook2);
 	handler1.addMedia(AudioBook3);
 	handler1.addMedia(AudioBook4);
 	handler1.addMedia(AudioBook5);
 	handler1.addMedia(AudioBook6);
+	handler1.addMedia(AudioBook7);
+
 
 	handler1.listAllMedia();
+	cout << handler1.getCapacity() << endl;
 	
 
 	return 0;

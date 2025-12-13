@@ -75,11 +75,14 @@ bool MediaHandler::mediaExists(int mediaID) const
 
 bool MediaHandler::addMedia(Media* newMedia)
 {
-    if (nrOfMedia > capacity)
+    if (nrOfMedia > capacity) // Checking if we need to expand array.
     {
         expandArray();
     }
-    newMedia->setMediaID(generateMediaID());
+    if (newMedia->getMediaID() == 0) // If no ID was given for obect, genereate one.
+    {
+        newMedia->setMediaID(generateMediaID());
+    }
 
     pMedia[nrOfMedia] = newMedia;
     this->nrOfMedia += 1;
@@ -96,11 +99,15 @@ bool MediaHandler::removeMedia(int mediaID)
         swap(pMedia[index], pMedia[nrOfMedia - 1]);
         delete pMedia[nrOfMedia-1];
         pMedia[nrOfMedia - 1] = nullptr;
-           
 
         this->nrOfMedia -= 1;
-        return true;
 
+        if (capacity / 2 < nrOfMedia) // Checking if we can shrink array to save memory.
+        {
+            shrinkArray();
+        }
+
+        return true;
     }
 
     return false;
@@ -135,4 +142,22 @@ void MediaHandler::expandArray()
     delete[] pMedia;
     pMedia = temp;
     this->capacity *= 2;
+}
+
+void MediaHandler::shrinkArray()
+{
+    int tempCapacity = capacity / 2;
+    if (tempCapacity < nrOfMedia) return; // we dont want to shrink array to less than nrOFMedia.
+    if (tempCapacity < 1) tempCapacity = 1; // fail-securing
+    
+    //Shrinking the array to save memory
+    Media** temp = nullptr;
+    temp = new Media * [tempCapacity] {};
+    for (int i = 0; i < nrOfMedia; i++)
+    {
+        temp[i] = pMedia[i];
+    }
+    delete[] pMedia;
+    pMedia = temp;
+    capacity = tempCapacity;
 }
