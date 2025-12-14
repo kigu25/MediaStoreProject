@@ -2,6 +2,7 @@
 #include "Book.h"
 #include "AudioBook.h"
 #include "MediaHandler.h"
+#include "RentItem.h"
 #include <iostream>
 
 
@@ -14,19 +15,21 @@ int main() {
 
 	MediaHandler handler1(20);
 
-	cout << handler1.getCapacity() << endl;
-	handler1.addMedia(new AudioBook("Clean Code", "Robert C. Martin", "Programming", 780));
-	handler1.addMedia(new AudioBook("Clean Code", "Robert C. Martin", "Programming", 780));
-	handler1.addMedia(new AudioBook("Clean Code", "Robert C. Martin", "Programming", 780));
-	handler1.addMedia(new AudioBook("Clean Code", "Robert C. Martin", "Programming", 780));
-	handler1.addMedia(new AudioBook("Clean Code", "Robert C. Martin", "Programming", 780));
-	handler1.addMedia(new AudioBook("Clean Code", "Robert C. Martin", "Programming", 780));
-	handler1.addMedia(new AudioBook("Clean Code", "Robert C. Martin", "Programming", 780));
+
+	handler1.addMedia(new AudioBook("Clean Code", "Robert C. Martin", "Programming", 780, 133));
+	handler1.addMedia(new AudioBook("Clean Code", "Robert C. Martin", "Programming", 780, 133));
+	handler1.addMedia(new AudioBook("Clean Code", "Robert C. Martin", "Programming", 780, 133));
+	handler1.addMedia(new AudioBook("Clean Code", "Robert C. Martin", "Programming", 780, 133));
+	handler1.addMedia(new AudioBook("Clean Code", "Robert C. Martin", "Programming", 780, 133));
+	handler1.addMedia(new AudioBook("Clean Code", "Robert C. Martin", "Programming", 780, 133));
+	handler1.addMedia(new AudioBook("Clean Code", "Robert C. Martin", "Programming", 780, 133));
+
+	RentItem rental;
+	rental.isMediaAvaliable(handler1, 133);
 
 
 
 
-	handler1.listAllMedia();
 
 	return 0;
 }
