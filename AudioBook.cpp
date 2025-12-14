@@ -40,7 +40,8 @@ string AudioBook::getAuthor() const
 string AudioBook::toString() const {
 	stringstream ss;
 	ss << this->getTitle() << " Author:" << this->author << " genre:" << this->getGenre() << 
-		" playtime:" << this->getPlayTime() << "min ID:" << this->getMediaID() << endl;
+		" playtime:" << this->getPlayTime() << "min ID:" <<
+		this->getMediaID() << " rented? "<< this->getRentedStatus() << endl;
 
 	return ss.str();
 }

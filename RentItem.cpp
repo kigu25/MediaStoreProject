@@ -12,7 +12,6 @@ RentItem::~RentItem()
 
 bool RentItem::isMediaAvaliable(MediaHandler& handler, int mediaID) const
 {
-    handler.listAllMedia();
     handler.getInfoAboutMedia(mediaID);
     return true;
 }
