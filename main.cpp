@@ -16,18 +16,13 @@ int main() {
 	MediaHandler handler1(20);
 
 
+	handler1.addMedia(new AudioBook("Clean Code", "Robert C. Martin", "Programming", 780, 123));
 	handler1.addMedia(new AudioBook("Clean Code", "Robert C. Martin", "Programming", 780, 133));
 	handler1.addMedia(new AudioBook("Clean Code", "Robert C. Martin", "Programming", 780, 133));
 	handler1.addMedia(new AudioBook("Clean Code", "Robert C. Martin", "Programming", 780, 133));
 	handler1.addMedia(new AudioBook("Clean Code", "Robert C. Martin", "Programming", 780, 133));
 	handler1.addMedia(new AudioBook("Clean Code", "Robert C. Martin", "Programming", 780, 133));
 	handler1.addMedia(new AudioBook("Clean Code", "Robert C. Martin", "Programming", 780, 133));
-	handler1.addMedia(new AudioBook("Clean Code", "Robert C. Martin", "Programming", 780, 133));
-
-	RentItem rental;
-	rental.isMediaAvaliable(handler1, 133);
-
-
 
 
 

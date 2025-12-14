@@ -52,7 +52,7 @@ int MediaHandler::getNrOfMedia() const
 
 int MediaHandler::generateMediaID()
 {
-   // Seeding the time in main
+   // Seeding is handled in main
 
     int randomNum = rand() % 300; 
     
@@ -70,6 +70,7 @@ bool MediaHandler::mediaExists(int mediaID) const
     }
     return false;
 }
+
 
 bool MediaHandler::addMedia(Media* newMedia)
 {

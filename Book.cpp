@@ -40,7 +40,7 @@ string Book::toString() const
 {
     stringstream ss;
     ss << this->getTitle() << " author:" << this->author << " genre:" << this->getGenre() << 
-        " pages:" << this->nrOfPages << " ID:" << this->getMediaID() << " rented? " << this->getRentedStatus() << endl;
+        " pages:" << this->nrOfPages << " ID:" << this->getMediaID() << endl;
 
     return ss.str();
 }

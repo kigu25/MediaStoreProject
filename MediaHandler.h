@@ -15,9 +15,9 @@ public:
 	int getIndexForMedia(int mediaID) const;
 	int getNrOfMedia() const;
 
-
 	int generateMediaID();
 	bool mediaExists(int mediaID) const;
+	
 
 	bool addMedia(Media* newMedia);
 	bool removeMedia(int mediaID);

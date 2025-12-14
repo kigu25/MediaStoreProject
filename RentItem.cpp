@@ -10,9 +10,8 @@ RentItem::~RentItem()
 
 }
 
-bool RentItem::isMediaAvaliable(MediaHandler& handler, int mediaID) const
+bool RentItem::isMediaAvaliable(MediaHandler& handler, int mediaID) const // Loop over array of rented objekts and check if mediaID is in there. 
 {
-    handler.getInfoAboutMedia(mediaID);
     return true;
 }
 
