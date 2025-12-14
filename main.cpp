@@ -24,6 +24,8 @@ int main() {
 	handler1.addMedia(new AudioBook("Clean Code", "Robert C. Martin", "Programming", 780, 133));
 	handler1.addMedia(new AudioBook("Clean Code", "Robert C. Martin", "Programming", 780, 133));
 
+	RentItem test;
+	test.saveRentalToFile(222);
 
 
 	return 0;

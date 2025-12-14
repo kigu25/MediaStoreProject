@@ -1,5 +1,7 @@
-#pragma once
-#include "MediaHandler.h"
+# pragma once
+# include "MediaHandler.h"
+# include <fstream>
+# include <string>
 
 using namespace std;
 
@@ -10,10 +12,10 @@ public:
 	RentItem();
 	~RentItem();
 
-	bool isMediaAvaliable(MediaHandler& handler, int mediaID) const;
-
-	bool requestMediaRental(MediaHandler& handler, int mediaID);
+	bool requestRental(MediaHandler& handler, int mediaID, int customerID);
 	bool returnRental(MediaHandler& handler, int mediaID);
+
+	bool isMediaAvaliable(MediaHandler& handler, int mediaID) const;
 	
 	void saveRentalToFile(int mediaID);
 	void removeRentalFromFile(int mediaID);
@@ -21,4 +23,5 @@ public:
 
 
 private:
+	string searchPath;
 };
