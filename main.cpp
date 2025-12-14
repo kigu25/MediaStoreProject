@@ -22,7 +22,6 @@ int main() {
 	handler1.addMedia(new AudioBook("Clean Code", "Robert C. Martin", "Programming", 780));
 	handler1.addMedia(new AudioBook("Clean Code", "Robert C. Martin", "Programming", 780));
 	handler1.addMedia(new AudioBook("Clean Code", "Robert C. Martin", "Programming", 780));
-	handler1.addMedia(new Movie("Batman", "chuuu", "Programming", 123));
 
 
 

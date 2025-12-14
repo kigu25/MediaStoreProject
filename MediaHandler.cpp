@@ -77,7 +77,8 @@ bool MediaHandler::addMedia(Media* newMedia)
     {
         expandArray();
     }
-    if (newMedia->getMediaID() == 0) // If no ID was given for obect, genereate one.
+    if (mediaExists(newMedia->getMediaID() == true) || // Checking if ID exists & if ID was not set on object.
+        newMedia->getMediaID() == 0) 
     {
         int newID = generateMediaID();
         while (mediaExists(newID) == true)
