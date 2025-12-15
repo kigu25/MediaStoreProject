@@ -32,6 +32,7 @@ bool RentItem::isMediaAvaliable(MediaHandler& handler, int mediaID) const // Loo
 
 void RentItem::saveRentalToFile(int mediaID)
 {
+    // function is going to be called from 'requestRental' and later on with cutomerID as paramter.
 
     time_t stamp = time(NULL);
     ofstream rentalFile;
@@ -39,8 +40,9 @@ void RentItem::saveRentalToFile(int mediaID)
 
     if (rentalFile.is_open())
     {
-
-        
+        rentalFile << mediaID << "\n";
+        cout << "Saved to file" << endl;
+        rentalFile.close();
     }
 
     else {
