@@ -48,14 +48,17 @@ bool RentItem::isMediaAvaliable(int mediaID) const // Loop over array of rented 
 void RentItem::saveRentalToFile(int mediaID) // TODO: add customerID as arguemnt
 {
     // function is going to be called from 'requestRental' and later on with cutomerID as paramter.
-
+   
     time_t stamp = time(NULL);
+    char buff[26];
+    ctime_s(buff, sizeof buff, &stamp);
+
     ofstream rentalFile;
     rentalFile.open(this->searchPath, ios::app);
 
     if (rentalFile.is_open())
     {
-        rentalFile << mediaID << "\n";
+        rentalFile << mediaID << " Time in sec:" << stamp << " Date:" << buff;
         cout << "Saved to file" << endl;
         rentalFile.close();
     }
