@@ -16,7 +16,22 @@ RentItem::~RentItem()
 
 bool RentItem::requestRental(MediaHandler& handler, int mediaID, int customerID)
 {
-    return false;
+    bool canRent = false;
+    if (handler.mediaExists(mediaID))
+    {
+        canRent = true;
+    }
+    if (! isMediaAvaliable(mediaID))
+    {
+        canRent = false;
+    }
+    if (canRent == true)
+    {
+        saveRentalToFile(mediaID); // TODO: add customerID as parameter
+    }
+ 
+
+    return canRent;
 }
 
 bool RentItem::returnRental(MediaHandler& handler, int mediaID)
@@ -24,13 +39,13 @@ bool RentItem::returnRental(MediaHandler& handler, int mediaID)
     return false;
 }
 
-bool RentItem::isMediaAvaliable(MediaHandler& handler, int mediaID) const // Loop over array of rented objekts and check if mediaID is in there. 
+bool RentItem::isMediaAvaliable(int mediaID) const // Loop over array of rented objekts and check if mediaID is in there. 
 {
     return false;
 }
 
 
-void RentItem::saveRentalToFile(int mediaID)
+void RentItem::saveRentalToFile(int mediaID) // TODO: add customerID as arguemnt
 {
     // function is going to be called from 'requestRental' and later on with cutomerID as paramter.
 

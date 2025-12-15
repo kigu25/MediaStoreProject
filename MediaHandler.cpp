@@ -152,7 +152,7 @@ void MediaHandler::shrinkArray()
 {
     int tempCapacity = capacity / 2;
     if (tempCapacity < nrOfMedia) return; // we dont want to shrink array to less than nrOFMedia.
-    if (tempCapacity < 1) tempCapacity = 1; // fail-securing
+    if (tempCapacity < 1) tempCapacity = 1; // fail-safe
     
     //Shrinking the array to save memory
     Media** temp = nullptr;
