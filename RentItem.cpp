@@ -17,20 +17,12 @@ RentItem::~RentItem()
 bool RentItem::requestRental(MediaHandler& handler, int mediaID, int customerID)
 {
     bool canRent = false;
-    if (handler.mediaExists(mediaID))
+
+    if (handler.mediaExists(mediaID) && isMediaAvaliable(mediaID)) // TODO: add customerID as parameter
     {
         canRent = true;
+        saveRentalToFile(mediaID);
     }
-    if (! isMediaAvaliable(mediaID))
-    {
-        canRent = false;
-    }
-    if (canRent == true)
-    {
-        saveRentalToFile(mediaID); // TODO: add customerID as parameter
-    }
- 
-
     return canRent;
 }
 
@@ -47,7 +39,7 @@ bool RentItem::isMediaAvaliable(int mediaID) const // Loop over array of rented 
 
 void RentItem::saveRentalToFile(int mediaID) // TODO: add customerID as arguemnt
 {
-    // function is going to be called from 'requestRental' and later on with cutomerID as paramter.
+    // function is going to be called from 'requestRental' and later on with cutomerID as parameter.
    
     time_t stamp = time(NULL);
     char buff[26];
