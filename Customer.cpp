@@ -1,5 +1,5 @@
 #include "Customer.h"
-using namespace std;
+
 
 Customer::Customer(string firstName, string surname, int age)
 {
