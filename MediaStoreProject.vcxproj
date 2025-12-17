@@ -125,21 +125,15 @@
   <ItemGroup>
     <ClCompile Include="AudioBook.cpp" />
     <ClCompile Include="Book.cpp" />
-    <ClCompile Include="Customer.cpp" />
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Media.cpp" />
-    <ClCompile Include="MediaHandler.cpp" />
     <ClCompile Include="Movie.cpp" />
-    <ClCompile Include="RentItem.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="AudioBook.h" />
     <ClInclude Include="Book.h" />
-    <ClInclude Include="Customer.h" />
     <ClInclude Include="Media.h" />
-    <ClInclude Include="MediaHandler.h" />
     <ClInclude Include="Movie.h" />
-    <ClInclude Include="RentItem.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

@@ -3,6 +3,7 @@
 #include "AudioBook.h"
 #include "MediaHandler.h"
 #include "RentItem.h"
+#include "Customer.h"
 #include <iostream>
 
 
@@ -23,9 +24,11 @@ int main() {
 	handler1.addMedia(new AudioBook("Clean Code", "Robert C. Martin", "Programming", 780, 133));
 	handler1.addMedia(new AudioBook("Clean Code", "Robert C. Martin", "Programming", 780, 133));
 	handler1.addMedia(new AudioBook("Clean Code", "Robert C. Martin", "Programming", 780, 133));
+	Customer customer1("Kim", "Gustafsson", 23);
 
 	RentItem test;
-	test.saveRentalToFile(222);
+	test.saveRentalToFile(223);
+	cout << customer1.customerToString();
 
 
 	return 0;
