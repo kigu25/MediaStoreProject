@@ -32,11 +32,12 @@ int MediaHandler::getIndexForMediaID(int ID) const
 
 bool MediaHandler::mediaExists(int ID) const
 {
-	bool exists = getIndexForMediaID(ID);
-	
-	if (exists != -1)
+	for (int i = 0; i < mediaVector.size(); i++)
 	{
-		return true;
+		if (mediaVector[i]->getMediaID() == ID)
+		{
+			return true;
+		}
 	}
 	return false;
 }
@@ -47,11 +48,12 @@ bool MediaHandler::addMedia(Media* newMedia)
 	{
 		return false;
 	}
-	if (mediaExists(newMedia->getMediaID())) // Checking if the ID already exists.
-	{
-		return false;
-	}
 
+	while (mediaExists(newMedia->getMediaID()) || newMedia->getMediaID() == 0) // To not have multiple Medias with the same ID.
+	{
+		newMedia->setMediaID(generateMediaID());		
+	}
+	
 	mediaVector.push_back(newMedia);
 	return true;
 }
@@ -68,6 +70,12 @@ bool MediaHandler::removeMedia(int mediaID)
 		}
 	}
 	return false;
+}
+
+int MediaHandler::generateMediaID()
+{
+	static int nextMediaID = 1; // TODO När vi har filläsning måste vi kolla högsta id från filen och utgå ifrån det.
+	return nextMediaID++;
 }
 
 void MediaHandler::getAllMedia() const

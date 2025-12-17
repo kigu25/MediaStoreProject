@@ -16,6 +16,8 @@ public:
 
 	bool addMedia(Media* newMedia);
 	bool removeMedia(int mediaID);
+	int generateMediaID();
+
 
 	void getAllMedia() const;
 	void getInfoAboutMedia(int ID) const;
