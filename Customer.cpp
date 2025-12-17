@@ -1,0 +1,48 @@
+#include "Customer.h"
+
+Customer::Customer(string firstName, string surname, int age)
+{
+    this->firstName = firstName;
+    this->surname = surname;
+    this->age = age;
+    this->customerID = 0;
+    this->customerRentals = 0;
+}
+
+Customer::~Customer()
+{
+}
+
+string Customer::getFirstname() const
+{
+    return this->firstName;
+}
+
+string Customer::getSurname() const
+{
+    return this->surname;
+}
+
+int Customer::getAge() const
+{
+    return this->age;
+}
+
+int Customer::getCustomerID() const
+{
+    return this->customerID;
+}
+
+int Customer::getCustomerRentals() const
+{
+    return this->customerRentals;
+}
+
+string Customer::CustomerToString() const
+{
+    stringstream ss;
+    ss << this->firstName << " " << this->surname <<
+        " age:" << this->age << " ID:" << this->customerID << " NrOfRentals:" << this->customerRentals << endl;
+
+    return ss.str();
+}
