@@ -13,6 +13,16 @@ Customer::~Customer()
 {
 }
 
+void Customer::setCustomerID(int ID)
+{
+    this->customerID = ID;
+}
+
+void Customer::setCustomerRentals(int rentals)
+{
+    this->customerRentals = rentals;
+}
+
 string Customer::getFirstname() const
 {
     return this->firstName;

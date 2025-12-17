@@ -11,6 +11,9 @@ public:
 	Customer(string firstName, string surname, int age);
 	~Customer();
 
+	void setCustomerID(int ID);
+	void setCustomerRentals(int rentals);
+
 	string getFirstname() const;
 	string getSurname() const;
 	int getAge() const;
