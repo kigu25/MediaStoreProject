@@ -1,4 +1,5 @@
 #include "RentItem.h"
+using namespace std;
 
 RentItem::RentItem(int customerID, int mediaID)
 {

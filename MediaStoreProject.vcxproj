@@ -129,6 +129,7 @@
     <ClCompile Include="main.cpp" />
     <ClCompile Include="Media.cpp" />
     <ClCompile Include="MediaHandler.cpp" />
+    <ClCompile Include="MediaStore.cpp" />
     <ClCompile Include="Movie.cpp" />
     <ClCompile Include="RentItem.cpp" />
   </ItemGroup>
@@ -138,6 +139,7 @@
     <ClInclude Include="Customer.h" />
     <ClInclude Include="Media.h" />
     <ClInclude Include="MediaHandler.h" />
+    <ClInclude Include="MediaStore.h" />
     <ClInclude Include="Movie.h" />
     <ClInclude Include="RentItem.h" />
   </ItemGroup>
