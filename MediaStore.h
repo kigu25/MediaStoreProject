@@ -30,11 +30,11 @@ public:
 
 private:
 
-	int customerCapacity;
-	int nrOfCustomers;
+	int rentalCapacity;
+	int nrOfRentals;
 	string searchPath;
 
-	vector<Customer*> pCustomerVector;
+	vector<Customer*> CustomerVector;
 	RentItem** pRentals = nullptr;
 
 	void expandArray();
