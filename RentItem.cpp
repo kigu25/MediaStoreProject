@@ -11,3 +11,8 @@ RentItem::RentItem(int customerID, int mediaID)
 RentItem::~RentItem()
 {
 }
+
+int RentItem::getRentedMediaID() const
+{
+	return this->mediaID;
+}

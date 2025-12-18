@@ -10,6 +10,8 @@ public:
 	RentItem(int customerID, int mediaID);
 	~RentItem();
 
+	int getRentedMediaID() const;
+
 
 private:
 
