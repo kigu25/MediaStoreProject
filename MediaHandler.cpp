@@ -49,9 +49,9 @@ bool MediaHandler::addMedia(Media* newMedia)
 		return false;
 	}
 
-	while (mediaExists(newMedia->getMediaID()) || newMedia->getMediaID() == 0) // To not have multiple Medias with the same ID.
+	while (mediaExists(newMedia->getMediaID()) || newMedia->getMediaID() == 0) // To not have multiple Medias with the same ID & != 0.
 	{
-		newMedia->setMediaID(generateMediaID());		
+		newMedia->setMediaID(generateMediaID()); //SetID on obj to the return of generate function.
 	}
 	
 	mediaVector.push_back(newMedia);
@@ -74,8 +74,13 @@ bool MediaHandler::removeMedia(int mediaID)
 
 int MediaHandler::generateMediaID()
 {
-	static int nextMediaID = 1; // TODO När vi har filläsning måste vi kolla högsta id från filen och utgå ifrån det.
+	static int nextMediaID = 1; // TODO Denna ska anropa funktionen under och utgå från returvärdet från den.
 	return nextMediaID++;
+}
+
+int MediaHandler::getHighestIDFromFile() const // TODO implementera denna när vi har korrekt filläsning.
+{
+	return 0;
 }
 
 void MediaHandler::getAllMedia() const

@@ -17,6 +17,7 @@ public:
 	bool addMedia(Media* newMedia);
 	bool removeMedia(int mediaID);
 	int generateMediaID();
+	int getHighestIDFromFile() const;
 
 
 	void getAllMedia() const;
