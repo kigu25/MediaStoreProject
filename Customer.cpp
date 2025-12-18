@@ -1,11 +1,11 @@
 #include "Customer.h"
 
-Customer::Customer(string firstName, string surname, int age)
+Customer::Customer(string firstName, string surname, int age, int customerID)
 {
     this->firstName = firstName;
     this->surname = surname;
     this->age = age;
-    this->customerID = 0;
+    this->customerID = customerID;
     this->customerRentals = 0;
 }
 

@@ -8,7 +8,7 @@ class Customer {
 
 public:
 
-	Customer(string firstName, string surname, int age);
+	Customer(string firstName, string surname, int age, int customerID = 0);
 	~Customer();
 
 	void setCustomerID(int ID);
