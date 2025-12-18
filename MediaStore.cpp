@@ -60,9 +60,22 @@ void MediaStore::getAllCustomers() const
 	}
 }
 
-bool MediaStore::getMediaAvailability(int mediaID)
+bool MediaStore::getMediaAvailability(MediaHandler& handler, int mediaID)
 {
-	return false;
+	if (!handler.mediaExists(mediaID))
+	{
+		return false;
+	}
+
+	for (int i = 0; i < nrOfRentals; i++)
+	{
+		if (pRentals[i]->getRentedMediaID() == mediaID)
+		{
+			return false;
+		}
+	}
+
+	return true;
 }
 
 bool MediaStore::createRental(MediaHandler& handler, int mediaID, int customerID)

@@ -17,7 +17,8 @@ public:
 	bool removeCustomer(int customerID);
 	void getAllCustomers() const;
 
-	bool getMediaAvailability(int mediaID);
+
+	bool getMediaAvailability(MediaHandler& handler, int mediaID);
 	
 	bool createRental(MediaHandler& handler, int mediaID, int customerID);
 	bool returnRental(MediaHandler& handler, int mediaID);
