@@ -1,0 +1,12 @@
+#include "RentItem.h"
+
+RentItem::RentItem(int customerID, int mediaID)
+{
+	this->customerID = customerID;
+	this->mediaID = mediaID;
+	this->rentalID = 0;
+}
+
+RentItem::~RentItem()
+{
+}
