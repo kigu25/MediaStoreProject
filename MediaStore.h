@@ -16,6 +16,7 @@ public:
 	bool addCustomer(Customer* newCustomer);
 	bool removeCustomer(int customerID);
 	void getAllCustomers() const;
+	bool getCustomerExists(int customerID) const;
 
 
 	bool getMediaAvailability(MediaHandler& handler, int mediaID);

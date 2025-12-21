@@ -60,11 +60,22 @@ void MediaStore::getAllCustomers() const
 	}
 }
 
+bool MediaStore::getCustomerExists(int customerID) const
+{
+	for (int i = 0; i < CustomerVector.size(); i++)
+	{
+		if (CustomerVector[i]->getCustomerID() == customerID)
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
 bool MediaStore::getMediaAvailability(MediaHandler& handler, int mediaID)
 {
 	if (!handler.mediaExists(mediaID))
 	{
-		cout << "CAN NOT RENT!" << endl;
 		return false;
 	}
 
@@ -72,11 +83,9 @@ bool MediaStore::getMediaAvailability(MediaHandler& handler, int mediaID)
 	{
 		if (pRentals[i]->getRentedMediaID() == mediaID)
 		{
-			cout << "CAN NOT RENT!" << endl;
 			return false;
 		}
 	}
-	cout << "Can rent!" << endl;
 	return true;
 }
 
