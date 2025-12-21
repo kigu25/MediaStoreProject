@@ -87,13 +87,15 @@ bool MediaStore::createRental(MediaHandler& handler, int mediaID, int customerID
 	{
 		pRentals[nrOfRentals] = new RentItem(customerID, mediaID);
 		nrOfRentals++;
+		
+
 		cout << "Rental created." << endl;
-		return true;
+		return true; // TODO: Need to increment nrOfRentals ON the customer by their customerID param or find the pointer to customer-obj and add.
 	}
 	return false;
 }
 
-bool MediaStore::returnRental(MediaHandler& handler, int mediaID) // TODO: Need to remove nr of rentals from customer aswell.
+bool MediaStore::returnRental(MediaHandler& handler, int mediaID) // TODO: Need to remove nr of rentals ON the customer-obj aswell.
 {
 	for (int i = 0; i < nrOfRentals; i++)
 	{
