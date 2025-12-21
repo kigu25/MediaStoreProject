@@ -92,15 +92,24 @@ bool MediaStore::getMediaAvailability(MediaHandler& handler, int mediaID)
 bool MediaStore::createRental(MediaHandler& handler, int mediaID, int customerID)
 {
 
-	if (getMediaAvailability(handler,mediaID)) // TODO: Add check if customerID exists.
+	if (getMediaAvailability(handler,mediaID))
 	{
-		pRentals[nrOfRentals] = new RentItem(customerID, mediaID);
-		nrOfRentals++;
-		
+		if (getCustomerExists(customerID))
+		{
+			pRentals[nrOfRentals] = new RentItem(customerID, mediaID);
+			nrOfRentals++;
 
-		cout << "Rental created." << endl;
-		return true; // TODO: Need to increment nrOfRentals ON the customer by their customerID param or find the pointer to customer-obj and add.
+			cout << "Media with ID: "<< mediaID << " succesfully rented to customer: "<< customerID << endl;
+			return true; // TODO: Need to increment nrOfRentals ON the customer by their customerID param or find the pointer to customer-obj and add.
+		}
+		else {
+			cout << "ERROR: Customer does not exist in the system." << endl;
+		}
 	}
+	else {
+		cout << "ERROR: Media does not exist or is already rented." << endl;
+	}
+
 	return false;
 }
 
