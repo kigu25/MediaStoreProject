@@ -108,6 +108,7 @@ bool MediaStore::returnRental(MediaHandler& handler, int mediaID) // TODO: Need 
 		}
 	}
 	return false;
+
 }
 
 void MediaStore::saveRentalToFile(int mediaID, int customerID)
