@@ -4,7 +4,7 @@ using namespace std;
 
 MediaStore::MediaStore()
 {
-	this->rentalCapacity = 10;
+	this->rentalCapacity = 20;
 	this->nrOfRentals = 0;
 	this->searchPath = "Data/rentals.txt";
 
@@ -64,6 +64,7 @@ bool MediaStore::getMediaAvailability(MediaHandler& handler, int mediaID)
 {
 	if (!handler.mediaExists(mediaID))
 	{
+		cout << "CAN NOT RENT!" << endl;
 		return false;
 	}
 
@@ -71,20 +72,39 @@ bool MediaStore::getMediaAvailability(MediaHandler& handler, int mediaID)
 	{
 		if (pRentals[i]->getRentedMediaID() == mediaID)
 		{
+			cout << "CAN NOT RENT!" << endl;
 			return false;
 		}
 	}
-
+	cout << "Can rent!" << endl;
 	return true;
 }
 
 bool MediaStore::createRental(MediaHandler& handler, int mediaID, int customerID)
 {
+
+	if (getMediaAvailability(handler,mediaID)) // TODO: Add check if customerID exists.
+	{
+		pRentals[nrOfRentals] = new RentItem(customerID, mediaID);
+		nrOfRentals++;
+		cout << "Rental created." << endl;
+		return true;
+	}
 	return false;
 }
 
-bool MediaStore::returnRental(MediaHandler& handler, int mediaID)
+bool MediaStore::returnRental(MediaHandler& handler, int mediaID) // TODO: Need to remove nr of rentals from customer aswell.
 {
+	for (int i = 0; i < nrOfRentals; i++)
+	{
+		if (pRentals[i]->getRentedMediaID() == mediaID)
+		{
+			cout << "RENTAL FOUND IN ARRAY." << endl;
+		}
+		else {
+			cout << "RENTAL NOT FOUND IN ARRAY" << endl;
+		}
+	}
 	return false;
 }
 
