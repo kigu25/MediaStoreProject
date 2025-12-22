@@ -161,8 +161,16 @@ bool MediaStore::returnRental(int mediaID)
 			
 			//remove the rental from our file.
 			removeRentalFromFile(mediaID);
+
+			//Shrink array if condition is true;
+			if (nrOfRentals < rentalCapacity / 2)
+			{
+				shrinkArray();
+			}
+
 			return true;
 		}
+
 	}
 		cout << "ERROR: Can't return rental, it does not exist..." << endl;
 		return false;
