@@ -11,7 +11,7 @@ public:
 	~RentItem();
 
 	int getRentedMediaID() const;
-
+	int getRentedCustomerID() const;
 
 private:
 
