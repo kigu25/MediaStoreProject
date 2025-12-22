@@ -84,6 +84,12 @@ Customer* MediaStore::getCustomerAtIndex(int customerID) const
 	return nullptr;
 }
 
+void MediaStore::getInfoAboutCustomer(int customerID) const
+{
+	Customer* index = getCustomerAtIndex(customerID);
+	cout << index->CustomerToString() << endl;
+}
+
 bool MediaStore::getMediaAvailability(MediaHandler& handler, int mediaID)
 {
 	if (!handler.mediaExists(mediaID))

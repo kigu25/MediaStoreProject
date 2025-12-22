@@ -18,6 +18,7 @@ public:
 	void getAllCustomers() const;
 	bool getCustomerExists(int customerID) const;
 	Customer* getCustomerAtIndex(int customerID) const;
+	void getInfoAboutCustomer(int customerID) const;
 
 
 	bool getMediaAvailability(MediaHandler& handler, int mediaID);
