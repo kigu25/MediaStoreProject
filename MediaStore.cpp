@@ -274,4 +274,25 @@ void MediaStore::expandArray()
 
 void MediaStore::shrinkArray()
 {
+	if (rentalCapacity <= 1)
+	{
+		return;
+	}
+
+	int tempCapacity = rentalCapacity / 2;
+
+	if (nrOfRentals > tempCapacity)
+	{
+		return;
+	}
+
+	RentItem** pTemp = new RentItem * [tempCapacity]{};
+	for (int i = 0; i < nrOfRentals; i++)
+	{
+		pTemp[i] = pRentals[i];
+	}
+
+	delete[] pRentals;
+	pRentals = pTemp;
+	rentalCapacity = tempCapacity;
 }
