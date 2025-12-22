@@ -154,6 +154,7 @@ bool MediaStore::returnRental(int mediaID)
 			//Decrement nrOfRentals on customer-obj.
 			Customer* index = getCustomerAtIndex(customerIDTemp);
 			index->setCustomerRentals(index->getCustomerNrOfRentals() - 1); //TODO: We've used this workaround twice, maybe create a function to increment / decrement rental count?
+			removeRentalFromFile(mediaID, customerIDTemp);
 			return true;
 		}
 	}
@@ -166,7 +167,7 @@ void MediaStore::saveRentalToFile(int mediaID, int customerID)
 	ofstream fileHandler(searchPath, ios::app);
 	if (fileHandler.is_open())
 	{
-		fileHandler << "MediaID:" << mediaID << " CustomerID:" << customerID << endl;
+		fileHandler << mediaID << ";" << customerID << ";" << endl;
 		fileHandler.close();
 	}
 	else {
@@ -177,6 +178,51 @@ void MediaStore::saveRentalToFile(int mediaID, int customerID)
 
 void MediaStore::removeRentalFromFile(int mediaID, int customerID)
 {
+	
+	ifstream inReader(searchPath);
+	ofstream outReader("data/rentalsTemp.txt");
+
+	string line;
+	bool removedLine = false;
+
+	if (inReader.is_open() && outReader.is_open())
+	{
+		while (getline(inReader, line))
+		{
+			stringstream ss;
+			ss << line;
+
+			string idFinder;
+			getline(ss, idFinder, ';');
+
+			int mediaIDFromFile = stoi(idFinder);
+
+			if (mediaIDFromFile == mediaID)
+			{
+				removedLine = true;
+				continue; // skippa att skriva denna rad till temp.
+			}
+
+			outReader << line << endl;
+		}
+		inReader.close();
+		outReader.close();
+
+		if (removedLine)
+		{
+			remove("data/rentals.txt");
+			if (rename("data/rentalsTemp.txt", "data/rentals.txt") != 0)
+			{
+				cout << "ERROR: Could not rename rental files..." << endl;
+			}
+		}
+		else {
+			remove("data/rentalsTemp.txt");
+		}
+	}
+	else {
+		cout << "Could not open the files..." << endl;
+	}
 }
 
 void MediaStore::getAllRentalsFromFile() const
