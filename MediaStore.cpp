@@ -72,6 +72,18 @@ bool MediaStore::getCustomerExists(int customerID) const
 	return false;
 }
 
+Customer* MediaStore::getCustomerAtIndex(int customerID) const
+{
+	for (int i = 0; i < CustomerVector.size(); i++)
+	{
+		if (CustomerVector[i]->getCustomerID() == customerID)
+		{
+			return CustomerVector[i];
+		}
+	}
+	return nullptr;
+}
+
 bool MediaStore::getMediaAvailability(MediaHandler& handler, int mediaID)
 {
 	if (!handler.mediaExists(mediaID))
@@ -100,7 +112,7 @@ bool MediaStore::createRental(MediaHandler& handler, int mediaID, int customerID
 			nrOfRentals++;
 
 			cout << "Media with ID: "<< mediaID << " succesfully rented to customer: "<< customerID << endl;
-			return true; // TODO: Need to increment nrOfRentals ON the customer by their customerID param or find the pointer to customer-obj and add.
+			return true; // TODO: Need to increment nrOfRentals ON the customer by their customerID param or find the pointer to customer-obj and increment.
 		}
 		else {
 			cout << "ERROR: Customer does not exist in the system." << endl;
