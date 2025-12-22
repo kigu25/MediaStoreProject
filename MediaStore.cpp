@@ -176,7 +176,7 @@ void MediaStore::saveRentalToFile(int mediaID, int customerID)
 
 }
 
-void MediaStore::removeRentalFromFile(int mediaID, int customerID)
+void MediaStore::removeRentalFromFile(int mediaID)
 {
 	
 	ifstream inReader(searchPath);
