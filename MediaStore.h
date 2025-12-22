@@ -24,7 +24,7 @@ public:
 	bool getMediaAvailability(MediaHandler& handler, int mediaID);
 	
 	bool createRental(MediaHandler& handler, int mediaID, int customerID);
-	bool returnRental(MediaHandler& handler, int mediaID);
+	bool returnRental(int mediaID);
 
 	void saveRentalToFile(int mediaID, int customerID); 
 	void removeRentalFromFile(int mediaID, int customerID);

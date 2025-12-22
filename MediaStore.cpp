@@ -134,16 +134,21 @@ bool MediaStore::createRental(MediaHandler& handler, int mediaID, int customerID
 	return false;
 }
 
-bool MediaStore::returnRental(MediaHandler& handler, int mediaID) // TODO: Need to remove nr of rentals ON the customer-obj aswell.
+bool MediaStore::returnRental(int mediaID) // TODO: Need to remove nr of rentals ON the customer-obj aswell.
 {
 	for (int i = 0; i < nrOfRentals; i++)
 	{
 		if (pRentals[i]->getRentedMediaID() == mediaID)
 		{
-			cout << "RENTAL FOUND IN ARRAY." << endl;
+			delete pRentals[i];
+			pRentals[i] = pRentals[nrOfRentals - 1];
+			pRentals[nrOfRentals - 1] = nullptr;
+			nrOfRentals--;
+
+			
 		}
 		else {
-			cout << "RENTAL NOT FOUND IN ARRAY" << endl;
+			cout << "ERROR: Rental does not exist..." << endl;
 		}
 	}
 	return false;
