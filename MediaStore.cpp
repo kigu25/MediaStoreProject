@@ -140,22 +140,27 @@ bool MediaStore::returnRental(int mediaID)
 	{
 		if (pRentals[i]->getRentedMediaID() == mediaID)
 		{
-			int customerIDTemp = pRentals[i]->getRentedCustomerID(); // get the ID for the customer that has rented the obj.
+			// get the ID for the customer that has rented the obj.
+			int customerIDTemp = pRentals[i]->getRentedCustomerID();
 
-			delete pRentals[i]; // delete
+			// Remove the rental.
+			delete pRentals[i];
 			pRentals[i] = pRentals[nrOfRentals - 1];
 			pRentals[nrOfRentals - 1] = nullptr;
 			nrOfRentals--;
-
+			
+			//Decrement nrOfRentals on customer-obj.
 			Customer* index = getCustomerAtIndex(customerIDTemp);
-			index->setCustomerRentals(index->getCustomerNrOfRentals() - 1);
+			index->setCustomerRentals(index->getCustomerNrOfRentals() - 1); //TODO: We've used this workaround twice, maybe create a function to increment /decrement rental by one?
 			return true;
 		}
+
 		else {
-			cout << "ERROR: Rental does not exist..." << endl;
+			cout << "ERROR: Can't return rental, it does not exist..." << endl;
+			return false;
 		}
 	}
-	return false;
+	
 
 }
 
