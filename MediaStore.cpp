@@ -112,7 +112,7 @@ bool MediaStore::createRental(MediaHandler& handler, int mediaID, int customerID
 			nrOfRentals++;
 
 			Customer* index = getCustomerAtIndex(customerID);
-			index->setCustomerRentals(index->getCustomerRentals() + 1);
+			index->setCustomerRentals(index->getCustomerNrOfRentals() + 1);
 
 			cout << "Media with ID: "<< mediaID << " succesfully rented to customer: "<< customerID << endl;
 			return true;

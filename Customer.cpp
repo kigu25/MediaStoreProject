@@ -43,7 +43,7 @@ int Customer::getCustomerID() const
     return this->customerID;
 }
 
-int Customer::getCustomerRentals() const
+int Customer::getCustomerNrOfRentals() const
 {
     return this->customerRentals;
 }

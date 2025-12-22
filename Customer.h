@@ -18,7 +18,7 @@ public:
 	string getSurname() const;
 	int getAge() const;
 	int getCustomerID() const;
-	int getCustomerRentals() const;
+	int getCustomerNrOfRentals() const;
 
 	string CustomerToString() const;
 
