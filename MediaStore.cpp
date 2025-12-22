@@ -111,8 +111,11 @@ bool MediaStore::createRental(MediaHandler& handler, int mediaID, int customerID
 			pRentals[nrOfRentals] = new RentItem(customerID, mediaID);
 			nrOfRentals++;
 
+			Customer* index = getCustomerAtIndex(customerID);
+			index->setCustomerRentals(index->getCustomerRentals() + 1);
+
 			cout << "Media with ID: "<< mediaID << " succesfully rented to customer: "<< customerID << endl;
-			return true; // TODO: Need to increment nrOfRentals ON the customer by their customerID param or find the pointer to customer-obj and increment.
+			return true;
 		}
 		else {
 			cout << "ERROR: Customer does not exist in the system." << endl;
