@@ -19,7 +19,7 @@ public:
 	bool removeCustomer(int customerID);
 	void getAllCustomers() const;
 	bool getCustomerExists(int customerID) const;
-	Customer* getCustomerAtIndex(int customerID) const;
+	Customer* getCustomerIndex(int customerID) const;
 	void getInfoAboutCustomer(int customerID) const;
 
 

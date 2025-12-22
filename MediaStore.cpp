@@ -72,7 +72,7 @@ bool MediaStore::getCustomerExists(int customerID) const
 	return false;
 }
 
-Customer* MediaStore::getCustomerAtIndex(int customerID) const
+Customer* MediaStore::getCustomerIndex(int customerID) const
 {
 	for (int i = 0; i < CustomerVector.size(); i++)
 	{
@@ -86,7 +86,7 @@ Customer* MediaStore::getCustomerAtIndex(int customerID) const
 
 void MediaStore::getInfoAboutCustomer(int customerID) const
 {
-	Customer* index = getCustomerAtIndex(customerID);
+	Customer* index = getCustomerIndex(customerID);
 	cout << index->CustomerToString() << endl;
 }
 
@@ -117,7 +117,7 @@ bool MediaStore::createRental(MediaHandler& handler, int mediaID, int customerID
 			pRentals[nrOfRentals] = new RentItem(customerID, mediaID);
 			nrOfRentals++;
 
-			Customer* index = getCustomerAtIndex(customerID);
+			Customer* index = getCustomerIndex(customerID);
 			index->setCustomerRentals(index->getCustomerNrOfRentals() + 1);
 
 			saveRentalToFile(mediaID, customerID);
@@ -152,7 +152,7 @@ bool MediaStore::returnRental(int mediaID)
 			nrOfRentals--;
 			
 			//Decrement nrOfRentals on customer-obj.
-			Customer* index = getCustomerAtIndex(customerIDTemp);
+			Customer* index = getCustomerIndex(customerIDTemp);
 			index->setCustomerRentals(index->getCustomerNrOfRentals() - 1); //TODO: We've used this workaround twice, maybe create a function to increment / decrement rental count?
 			
 			//remove the rental from our file.
