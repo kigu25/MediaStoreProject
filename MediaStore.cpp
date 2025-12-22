@@ -120,6 +120,8 @@ bool MediaStore::createRental(MediaHandler& handler, int mediaID, int customerID
 			Customer* index = getCustomerAtIndex(customerID);
 			index->setCustomerRentals(index->getCustomerNrOfRentals() + 1);
 
+			saveRentalToFile(mediaID, customerID);
+
 			cout << "Media with ID: "<< mediaID << " succesfully rented to customer: "<< customerID << endl;
 			return true;
 		}
@@ -161,6 +163,16 @@ bool MediaStore::returnRental(int mediaID)
 
 void MediaStore::saveRentalToFile(int mediaID, int customerID)
 {
+	ofstream fileHandler(searchPath, ios::app);
+	if (fileHandler.is_open())
+	{
+		fileHandler << "MediaID:" << mediaID << " CustomerID:" << customerID << endl;
+		fileHandler.close();
+	}
+	else {
+		cout << "Could not open the file... please contact admin." << endl;
+	}
+
 }
 
 void MediaStore::removeRentalFromFile(int mediaID, int customerID)
