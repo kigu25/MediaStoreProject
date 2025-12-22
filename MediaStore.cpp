@@ -151,17 +151,12 @@ bool MediaStore::returnRental(int mediaID)
 			
 			//Decrement nrOfRentals on customer-obj.
 			Customer* index = getCustomerAtIndex(customerIDTemp);
-			index->setCustomerRentals(index->getCustomerNrOfRentals() - 1); //TODO: We've used this workaround twice, maybe create a function to increment /decrement rental by one?
+			index->setCustomerRentals(index->getCustomerNrOfRentals() - 1); //TODO: We've used this workaround twice, maybe create a function to increment / decrement rental count?
 			return true;
 		}
-
-		else {
-			cout << "ERROR: Can't return rental, it does not exist..." << endl;
-			return false;
-		}
 	}
-	
-
+		cout << "ERROR: Can't return rental, it does not exist..." << endl;
+		return false;
 }
 
 void MediaStore::saveRentalToFile(int mediaID, int customerID)
