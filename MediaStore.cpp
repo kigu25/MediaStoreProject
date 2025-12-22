@@ -134,18 +134,22 @@ bool MediaStore::createRental(MediaHandler& handler, int mediaID, int customerID
 	return false;
 }
 
-bool MediaStore::returnRental(int mediaID) // TODO: Need to remove nr of rentals ON the customer-obj aswell.
+bool MediaStore::returnRental(int mediaID)
 {
 	for (int i = 0; i < nrOfRentals; i++)
 	{
 		if (pRentals[i]->getRentedMediaID() == mediaID)
 		{
-			delete pRentals[i];
+			int customerIDTemp = pRentals[i]->getRentedCustomerID(); // get the ID for the customer that has rented the obj.
+
+			delete pRentals[i]; // delete
 			pRentals[i] = pRentals[nrOfRentals - 1];
 			pRentals[nrOfRentals - 1] = nullptr;
 			nrOfRentals--;
 
-			
+			Customer* index = getCustomerAtIndex(customerIDTemp);
+			index->setCustomerRentals(index->getCustomerNrOfRentals() - 1);
+			return true;
 		}
 		else {
 			cout << "ERROR: Rental does not exist..." << endl;
