@@ -253,3 +253,21 @@ void MediaStore::getAllRentalsFromFile() const
 		cout << "Could not read rentals from file, is searchPath correct?" << endl;
 	}
 }
+
+void MediaStore::expandArray()
+{
+	RentItem** pTemp = nullptr;
+	pTemp = new RentItem * [rentalCapacity * 2]{};
+
+	for (int i = 0; i < nrOfRentals; i++)
+	{
+		pTemp[i] = pRentals[i];
+	}
+	delete[] pRentals;
+	pRentals = pTemp;
+	this->rentalCapacity *= 2;
+}
+
+void MediaStore::shrinkArray()
+{
+}
