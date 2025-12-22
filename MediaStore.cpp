@@ -154,7 +154,7 @@ bool MediaStore::returnRental(int mediaID)
 			//Decrement nrOfRentals on customer-obj.
 			Customer* index = getCustomerAtIndex(customerIDTemp);
 			index->setCustomerRentals(index->getCustomerNrOfRentals() - 1); //TODO: We've used this workaround twice, maybe create a function to increment / decrement rental count?
-			removeRentalFromFile(mediaID, customerIDTemp);
+			removeRentalFromFile(mediaID);
 			return true;
 		}
 	}
@@ -178,7 +178,6 @@ void MediaStore::saveRentalToFile(int mediaID, int customerID)
 
 void MediaStore::removeRentalFromFile(int mediaID)
 {
-	
 	ifstream inReader(searchPath);
 	ofstream outReader("data/rentalsTemp.txt");
 
