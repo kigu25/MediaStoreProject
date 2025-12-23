@@ -132,6 +132,7 @@
     <ClCompile Include="MediaStore.cpp" />
     <ClCompile Include="Movie.cpp" />
     <ClCompile Include="RentItem.cpp" />
+    <ClCompile Include="storeHandler.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="AudioBook.h" />
@@ -142,6 +143,7 @@
     <ClInclude Include="MediaStore.h" />
     <ClInclude Include="Movie.h" />
     <ClInclude Include="RentItem.h" />
+    <ClInclude Include="storeHandler.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
