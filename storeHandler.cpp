@@ -14,23 +14,79 @@ void storeHandler::storeLoop()
 {
 	while (running == true)
 	{
-		showMenu();
-		cout << '\n' << "What do you want to do? ";
-		cout << ":";
+		showMainMenu();
+		cout << '\n' << "Where do you want to go? ";
 		cin >> this->menuChoice;
 		menuChoiceHandler(menuChoice);
 	}
 }
-void storeHandler::showMenu()
-{
-	
-	cout << "1. Add customer" << endl;
-	cout << "2. Delete customer" << endl;
-	cout << "3. Edit customer" << endl;
-	cout << "4. Show all customers" << endl;
-	cout << "5. Get info about a cusotmer" << endl;
 
+void storeHandler::showMainMenu()
+{
+	cout << "1. Handle customers" << endl;
+	cout << "2. Handle media products" << endl;
+	cout << "3. Handle rentals" << endl;
 	cout << '\n' << "0. Exit program" << endl;
+
+}
+
+void storeHandler::showCustomerMenu()
+{
+	int subChoice = -1;
+	while (subChoice != 0)
+	{
+		cout << '\n' << "--- Customer menu ---" << '\n';
+
+		cout << "1. Add customer" << endl;
+		cout << "2. Remove customer" << endl;
+		cout << "3. List all customers" << endl;
+		cout << "4. Get info aobut customer" << endl;
+		cout << "0. Back" << endl;
+
+		cout << '\n' << "What do you want to do?" << endl;
+		cout << ":";
+		cin >> subChoice;
+
+		switch (subChoice)
+		{
+		case 0:
+			break;
+
+		case 1:
+			addCustomerCase();
+			break;
+
+		case 2:
+			removeCustomerCase();
+			break;
+
+		case 3:
+			mediaStore.getAllCustomers();
+			break;
+
+		case 4:
+			int customerIDCase = 0;
+			cout << "Enter customerID:";
+			cin >> customerIDCase;
+			mediaStore.getInfoAboutCustomer(customerIDCase);
+			break;
+		}
+	}
+}
+	
+
+
+void storeHandler::showMediaMenu()
+{
+	cout << "1. Add media to store" << endl;
+	cout << "2. Remove media from store" << endl;
+	cout << "3. List all media in store" << endl;
+}
+
+void storeHandler::showRentalMenu()
+{
+	cout << "1. Create a rental" << endl;
+	cout << "2. Return rental" << endl;
 }
 
 void storeHandler::menuChoiceHandler(int menuChoice)
@@ -42,6 +98,19 @@ void storeHandler::menuChoiceHandler(int menuChoice)
 		break;
 
 	case 1:
+		showCustomerMenu();
+
+	case 2:
+		showMediaMenu();
+
+	case 3:
+		showRentalMenu();
+	}
+}
+
+
+	void storeHandler::addCustomerCase()
+	{
 		string firstName;
 		string surname;
 		int age;
@@ -50,7 +119,7 @@ void storeHandler::menuChoiceHandler(int menuChoice)
 		cout << "Firstname: ";
 		cin >> firstName;
 
-		cout << "Surname: ";
+		cout << "Surname:";
 		cin >> surname;
 
 		cout << "Age:";
@@ -59,14 +128,22 @@ void storeHandler::menuChoiceHandler(int menuChoice)
 		cout << "CustomerID:";
 		cin >> customerID;
 
-		Customer* newCustomerObj = new Customer(firstName, surname, age, customerID);
-		if (!mediaStore.addCustomer(newCustomerObj))
+		Customer* newCustomer = new Customer(firstName, surname, age, customerID);
+		if (!mediaStore.addCustomer(newCustomer))
 		{
-			delete newCustomerObj;
-			cout << "Customer either already exists or could not be added..." << endl;
-
+			delete newCustomer;
+			cout << "Customer already exists or could not be added...";
 		}
-		break;
 	}
-	
-}
+
+	void storeHandler::removeCustomerCase()
+	{
+		int customerID = 0;
+		cout << "Enter the ID: ";
+		cin >> customerID;
+
+		if (!mediaStore.removeCustomer(customerID))
+		{
+			cout << "Customer does not exists or could not be removed...";
+		}
+	}

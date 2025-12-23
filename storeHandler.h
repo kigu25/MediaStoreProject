@@ -15,8 +15,15 @@ public:
 private:
 
 	int menuChoice;
-	void showMenu();
+	void showMainMenu();
+	void showCustomerMenu();
+	void showMediaMenu();
+	void showRentalMenu();
 	void menuChoiceHandler(int menuChoice);
+
+
+	void addCustomerCase();
+	void removeCustomerCase();
 
 	bool running;
 
