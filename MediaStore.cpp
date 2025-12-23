@@ -45,7 +45,7 @@ bool MediaStore::removeCustomer(int customerID)
 		if (CustomerVector[i]->getCustomerID() == customerID)
 		{
 			delete CustomerVector[i];
-			CustomerVector.erase(CustomerVector.begin() + 1);
+			CustomerVector.erase(CustomerVector.begin() + i);
 			return true;
 		}
 	}
