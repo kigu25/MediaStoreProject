@@ -30,7 +30,7 @@ void storeHandler::showMainMenu()
 {
 	cout << "-- Storehandler --" << endl;
 	cout << '\n' << "1. Handle customers" << endl;
-	cout << "2. Handle media products" << endl;
+	cout << "2. Handle media items" << endl;
 	cout << "3. Handle rentals" << endl;
 	cout << '\n' << "0. Exit program" << endl;
 
@@ -120,22 +120,6 @@ void storeHandler::showCustomerMenu()
 }
 	
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 void storeHandler::showMediaMenu()
 {
 	int subChoice = -1;
@@ -220,10 +204,6 @@ void storeHandler::showAddMediaMenu()
 }
 
 
-
-
-
-
 void storeHandler::showRentalMenu()
 {
 	int subChoice = -1;
@@ -264,7 +244,6 @@ void storeHandler::showRentalMenu()
 		}
 	}
 }
-
 
 
 // -- Longer code-blocks is placed here as functions to keep the code cleaner. --
