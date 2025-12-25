@@ -39,8 +39,8 @@ int Book::getNrOfPages() const
 string Book::toString() const
 {
     stringstream ss;
-    ss << this->getTitle() << " author:" << this->author << " genre:" << this->getGenre() << 
-        " pages:" << this->nrOfPages << " ID:" << this->getMediaID() << endl;
+    ss << this->getTitle() << " author:" << this->author << " genre:" << this->getGenre() <<
+        " pages:" << this->nrOfPages << " ID:" << this->getMediaID();
 
     return ss.str();
 }
