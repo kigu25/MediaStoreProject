@@ -19,7 +19,7 @@ void storeHandler::storeLoop()
 		clearScreen();
 
 		showMainMenu();
-		cout << '\n' << "Where do you want to go? ";
+		cout << '\n' << "What do you want to do? ";
 		cin >> this->menuChoice;
 		menuChoiceHandler(menuChoice);
 	}
@@ -28,7 +28,8 @@ void storeHandler::storeLoop()
 
 void storeHandler::showMainMenu()
 {
-	cout << "1. Handle customers" << endl;
+	cout << "-- Storehandler --" << endl;
+	cout << '\n' << "1. Handle customers" << endl;
 	cout << "2. Handle media products" << endl;
 	cout << "3. Handle rentals" << endl;
 	cout << '\n' << "0. Exit program" << endl;
@@ -46,12 +47,15 @@ void storeHandler::menuChoiceHandler(int menuChoice)
 
 	case 1:
 		showCustomerMenu();
+		break;
 
 	case 2:
 		showMediaMenu();
+		break;
 
 	case 3:
 		showRentalMenu();
+		break;
 	}
 }
 
@@ -165,13 +169,6 @@ void storeHandler::showMediaMenu()
 			break;
 		}
 
-	if (subChoice != 0)
-	{
-		cout << '\n' << "Press enter to continue...";
-		cin.ignore(1000, '\n');
-		cin.get();
-	}
-
 	}
 }
 
@@ -212,12 +209,12 @@ void storeHandler::showAddMediaMenu()
 			break;
 		}
 
-	if (subChoice != 0)
-	{
-		cout << '\n' << "Press enter to continue...";
-		cin.ignore(1000, '\n');
-		cin.get();
-	}
+		if (subChoice != 0)
+		{
+			cout << '\n' << "Press enter to continue...";
+			cin.ignore(1000, '\n');
+			cin.get();
+		}
 
 	}	
 }
@@ -382,7 +379,7 @@ void storeHandler::addMovie()
 		delete newMovie;
 	}
 	else {
-		cout << "Succesfully added " << newMovie->toString() << " to the store!" << endl;
+		cout << '\n' << "Succesfully added " << newMovie->toString() << " to the store!" << endl;
 	}
 
 }
@@ -415,7 +412,7 @@ void storeHandler::addBook()
 		delete newBook;
 	}
 	else {
-		cout << "Succesfully added " << newBook->toString() << " to the store!" << endl;
+		cout << '\n' << "Succesfully added " << newBook->toString() << " to the store!" << endl;
 	}
 }
 
@@ -447,7 +444,7 @@ void storeHandler::addAudiobook()
 		delete newAudioBook;
 	}
 	else {
-		cout << "Succesfully added " << newAudioBook->toString() << " to the store!" << endl;
+		cout << '\n' << "Succesfully added " << newAudioBook->toString() << " to the store!" << endl;
 	}
 }
 
