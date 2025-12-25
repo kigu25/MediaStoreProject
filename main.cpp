@@ -14,7 +14,7 @@ int main() {
 
 
 	MediaHandler handler1;
-	MediaStore store1;
+	MediaStore store1(handler1);
 	storeHandler storeHandler(store1, handler1);
 
 	handler1.addMedia(new Movie("Batman", "Test", "action", 125, 2));
