@@ -2,7 +2,7 @@
 
 using namespace std;
 
-MediaStore::MediaStore()
+MediaStore::MediaStore(MediaHandler& mediaHandler) : mediaHandler(mediaHandler)
 {
 	this->rentalCapacity = 20;
 	this->nrOfRentals = 0;
@@ -90,9 +90,9 @@ void MediaStore::getInfoAboutCustomer(int customerID) const
 	cout << index->CustomerToString() << endl;
 }
 
-bool MediaStore::getMediaAvailability(MediaHandler& handler, int mediaID)
+bool MediaStore::getMediaAvailability(int mediaID)
 {
-	if (!handler.mediaExists(mediaID))
+	if (!mediaHandler.mediaExists(mediaID))
 	{
 		return false;
 	}
@@ -107,10 +107,10 @@ bool MediaStore::getMediaAvailability(MediaHandler& handler, int mediaID)
 	return true;
 }
 
-bool MediaStore::createRental(MediaHandler& handler, int mediaID, int customerID)
+bool MediaStore::createRental(int mediaID, int customerID)
 {
 
-	if (getMediaAvailability(handler,mediaID))
+	if (getMediaAvailability(mediaID))
 	{
 		if (getCustomerExists(customerID))
 		{

@@ -156,7 +156,7 @@ void storeHandler::showMediaMenu()
 			break;
 
 		case 1:
-
+			break;
 		}
 
 	}
@@ -258,6 +258,7 @@ void storeHandler::addCustomerCase()
 	cin >> customerID;
 
 	Customer* newCustomer = new Customer(firstName, surname, age, customerID);
+	clearScreen();
 	if (!mediaStore.addCustomer(newCustomer))
 	{
 		delete newCustomer;
@@ -296,7 +297,7 @@ void storeHandler::createRentalCase()
 	cout << "CustomerID:";
 	cin >> customerID;
 
-	if (mediaStore.createRental(mediaHandler, mediaID, customerID))
+	if (mediaStore.createRental(mediaID, customerID))
 	{
 		clearScreen();
 		cout << "Succesfully created a rental for customer " << customerID << endl;

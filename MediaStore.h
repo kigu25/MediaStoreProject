@@ -12,7 +12,7 @@ class MediaStore {
 
 public:
 
-	MediaStore();
+	MediaStore(MediaHandler& mediaHandler);
 	~MediaStore();
 
 	bool addCustomer(Customer* newCustomer);
@@ -23,9 +23,9 @@ public:
 	void getInfoAboutCustomer(int customerID) const;
 
 
-	bool getMediaAvailability(MediaHandler& handler, int mediaID);
+	bool getMediaAvailability(int mediaID);
 	
-	bool createRental(MediaHandler& handler, int mediaID, int customerID);
+	bool createRental(int mediaID, int customerID);
 	bool returnRental(int mediaID);
 
 	void saveRentalToFile(int mediaID, int customerID); 
@@ -42,6 +42,8 @@ private:
 
 	vector<Customer*> CustomerVector;
 	RentItem** pRentals = nullptr;
+
+	MediaHandler& mediaHandler;
 
 	void expandArray();
 	void shrinkArray();
