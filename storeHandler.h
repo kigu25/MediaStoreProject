@@ -14,21 +14,23 @@ public:
 
 private:
 
+	bool running;
 	int menuChoice;
 	void showMainMenu();
 	void showCustomerMenu();
 	void showMediaMenu();
 	void showRentalMenu();
 	void menuChoiceHandler(int menuChoice);
-	void clearScreen();
-
+	
 
 	void addCustomerCase();
 	void removeCustomerCase();
 	void createRentalCase();
 	void returnRentalCase();
 
-	bool running;
+
+	void clearScreen();
+
 
 	MediaStore& mediaStore;
 	MediaHandler& mediaHandler;
