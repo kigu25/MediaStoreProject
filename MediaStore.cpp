@@ -107,6 +107,11 @@ bool MediaStore::getMediaAvailability(int mediaID)
 	return true;
 }
 
+bool MediaStore::addMediaToHandler(Media* newMedia)
+{
+	return mediaHandler.addMedia(newMedia);
+}
+
 bool MediaStore::createRental(int mediaID, int customerID)
 {
 
