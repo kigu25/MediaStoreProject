@@ -132,7 +132,7 @@ void storeHandler::showMediaMenu()
 		cout << "1. Add media to store" << endl;
 		cout << "2. Remove media from store" << endl;
 		cout << "3. List all media in store" << endl;
-		cout << "0. Back" << endl;
+		cout << '\n' << "0. Back" << endl;
 
 		cout << '\n' << "What do you want to do?" << endl;
 		cout << ": ";
@@ -150,7 +150,16 @@ void storeHandler::showMediaMenu()
 			break;
 
 		case 3:
+			clearScreen();
+			cout << "All medias currently in the store: " << '\n' << endl;
+			mediaStore.getAllMediaInStore();
 			break;
+		}
+		if (subChoice != 0)
+		{
+			cout << '\n' << "Press enter to continue...";
+			cin.ignore(1000, '\n');
+			cin.get();
 		}
 
 	}
@@ -215,7 +224,7 @@ void storeHandler::showRentalMenu()
 
 		cout << "1. Create a rental" << endl;
 		cout << "2. Return rental" << endl;
-		cout << "0. Back" << endl;
+		cout << '\n' << "0. Back" << endl;
 
 		cout << '\n' << "What do you want to do?" << endl;
 		cout << ": ";

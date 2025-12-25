@@ -107,6 +107,11 @@ bool MediaStore::getMediaAvailability(int mediaID)
 	return true;
 }
 
+void MediaStore::getAllMediaInStore()
+{
+	mediaHandler.getAllMedia();
+}
+
 bool MediaStore::addMediaToHandler(Media* newMedia)
 {
 	return mediaHandler.addMedia(newMedia);
