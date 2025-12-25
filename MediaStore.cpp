@@ -127,7 +127,7 @@ bool MediaStore::createRental(int mediaID, int customerID)
 
 			saveRentalToFile(mediaID, customerID);
 
-			cout << "Media with ID: "<< mediaID << " succesfully rented to customer: "<< customerID << endl;
+			cout << "Succesfully rented media: " << mediaID << " to customer: "<< customerID << endl;
 			return true;
 		}
 		else {
@@ -135,7 +135,7 @@ bool MediaStore::createRental(int mediaID, int customerID)
 		}
 	}
 	else {
-		cout << "ERROR: Media does not exist or is already rented." << endl;
+		cout << "ERROR: Media already rented or does not exist." << endl;
 	}
 	return false;
 }

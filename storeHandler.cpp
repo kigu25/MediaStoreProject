@@ -297,10 +297,10 @@ void storeHandler::createRentalCase()
 	cout << "CustomerID:";
 	cin >> customerID;
 
-	if (mediaStore.createRental(mediaID, customerID))
+	if (!mediaStore.createRental(mediaID, customerID))
 	{
 		clearScreen();
-		cout << "Succesfully created a rental for customer " << customerID << endl;
+		cout << "ERROR: Could not create rental... Scroll up to se errorcode." << endl;
 	}
 }
 
