@@ -101,7 +101,7 @@ void storeHandler::showCustomerMenu()
 		}
 		if (subChoice!=0)
 		{
-			cout << "Press enter to continue...";
+			cout << '\n' << "Press enter to continue...";
 			cin.ignore(1000, '\n');
 			cin.get();
 		}
@@ -149,7 +149,7 @@ void storeHandler::addCustomerCase()
 	if (!mediaStore.addCustomer(newCustomer))
 	{
 		delete newCustomer;
-		cout << "Customer already exists or could not be added...";
+		cout << "Customer already exists or could not be added..." << endl;
 	}
 	else {
 		cout << "Customer added succesfully." << endl;
@@ -165,6 +165,9 @@ void storeHandler::removeCustomerCase()
 
 	if (!mediaStore.removeCustomer(customerID))
 	{
-		cout << "Customer does not exists or could not be removed...";
+		cout << "Customer does not exists or could not be removed..." << endl;
+	}
+	else {
+		cout << "Customer removed succesfully." << endl;
 	}
 }
