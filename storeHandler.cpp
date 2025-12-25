@@ -117,12 +117,81 @@ void storeHandler::showCustomerMenu()
 	
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 void storeHandler::showMediaMenu()
 {
-	cout << "1. Add media to store" << endl;
-	cout << "2. Remove media from store" << endl;
-	cout << "3. List all media in store" << endl;
+	int subChoice = -1;
+	while (subChoice != 0)
+	{
+		clearScreen();
+
+		cout << "--- Media menu ---" << '\n';
+
+		cout << "1. Add media to store" << endl;
+		cout << "2. Remove media from store" << endl;
+		cout << "3. List all media in store" << endl;
+		cout << "0. Back" << endl;
+
+		cout << '\n' << "What do you want to do?" << endl;
+		cout << ": ";
+		cin >> subChoice;
+
+		switch (subChoice)
+		{
+		case 0:
+			break;
+
+		case 1:
+
+		}
+
+	}
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 void storeHandler::showRentalMenu()
 {
@@ -250,7 +319,7 @@ void storeHandler::returnRentalCase()
 	}
 }
 
-void storeHandler::clearScreen() // Function to clear screen so we dont need to type it everytime.
+void storeHandler::clearScreen()
 {
-	cout << "\033[3J\033[H\033[2J"; // 'Clears' the screen.
+	cout << "\033[3J\033[H\033[2J";
 }
