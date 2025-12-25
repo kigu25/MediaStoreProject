@@ -25,6 +25,8 @@ private:
 
 	void addCustomerCase();
 	void removeCustomerCase();
+	void createRentalCase();
+	void returnRentalCase();
 
 	bool running;
 

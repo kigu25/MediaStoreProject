@@ -126,12 +126,48 @@ void storeHandler::showMediaMenu()
 
 void storeHandler::showRentalMenu()
 {
-	cout << "1. Create a rental" << endl;
-	cout << "2. Return rental" << endl;
+	int subChoice = -1;
+	while (subChoice != 0)
+	{
+		clearScreen();
+
+		cout << "--- Rental menu ---" << '\n';
+
+		cout << "1. Create a rental" << endl;
+		cout << "2. Return rental" << endl;
+		cout << "0. Back" << endl;
+
+		cout << '\n' << "What do you want to do?" << endl;
+		cout << ": ";
+		cin >> subChoice;
+
+		switch (subChoice)
+		{
+
+		case 0:
+			break;
+
+		case 1:
+			createRentalCase();
+			break;
+
+		case 2:
+			returnRentalCase();
+			break;
+		}
+
+		if (subChoice != 0)
+		{
+			cout << '\n' << "Press enter to continue...";
+			cin.ignore(1000, '\n');
+			cin.get();
+		}
+	}
 }
 
 
 
+// -- Longer code-blocks is placed here as functions to keep the code cleaner. --
 
 void storeHandler::addCustomerCase()
 {
@@ -176,6 +212,41 @@ void storeHandler::removeCustomerCase()
 	}
 	else {
 		cout << '\n' << "Customer removed succesfully." << endl;
+	}
+}
+
+void storeHandler::createRentalCase()
+{
+	int customerID;
+	int mediaID;
+
+	clearScreen();
+
+	cout << "MediaID:";
+	cin >> mediaID;
+	cout << "CustomerID:";
+	cin >> customerID;
+
+	if (mediaStore.createRental(mediaHandler, mediaID, customerID))
+	{
+		clearScreen();
+		cout << "Succesfully created a rental for customer " << customerID << endl;
+	}
+}
+
+void storeHandler::returnRentalCase()
+{
+	int mediaID;
+
+	clearScreen();
+	cout << "Enter the ID for the media you want to return." << endl;
+	cout << ":";
+	cin >> mediaID;
+
+	if (mediaStore.returnRental(mediaID))
+	{
+		clearScreen();
+		cout << "Succesfully returned the rental with ID: " << mediaID << endl;
 	}
 }
 
