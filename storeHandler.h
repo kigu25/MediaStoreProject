@@ -9,7 +9,7 @@ class storeHandler {
 
 public:
 
-	storeHandler(MediaStore& mediaStore, MediaHandler& mediaHandler);
+	storeHandler(MediaStore& mediaStore);
 	~storeHandler();
 	void storeLoop();
 
@@ -41,6 +41,4 @@ private:
 
 
 	MediaStore& mediaStore;
-	MediaHandler& mediaHandler;
-
 };

@@ -1,6 +1,6 @@
 #include "storeHandler.h"
 
-storeHandler::storeHandler(MediaStore& mediaStore, MediaHandler& mediaHandler) : mediaStore(mediaStore), mediaHandler(mediaHandler)
+storeHandler::storeHandler(MediaStore& mediaStore) : mediaStore(mediaStore)
 {
 	this->running = true;
 	this->menuChoice = -1;
