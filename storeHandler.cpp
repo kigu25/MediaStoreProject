@@ -16,7 +16,7 @@ void storeHandler::storeLoop()
 {
 	while (running == true)
 	{
-		cout << "\033[3J\033[H\033[2J"; // 'Clears' the screen.
+		clearScreen();
 
 		showMainMenu();
 		cout << '\n' << "Where do you want to go? ";
@@ -61,7 +61,7 @@ void storeHandler::showCustomerMenu()
 	int subChoice = -1;
 	while (subChoice != 0)
 	{
-		cout << "\033[3J\033[H\033[2J"; // 'Clears' the screen.
+		clearScreen();
 
 		cout << "--- Customer menu ---" << '\n';
 
@@ -89,14 +89,21 @@ void storeHandler::showCustomerMenu()
 			break;
 
 		case 3:
+			clearScreen();
+			cout << "All customers: " << '\n' << endl;
 			mediaStore.getAllCustomers();
 			break;
 
 		case 4:
 			int customerIDCase = 0;
+
 			cout << "Enter customerID:";
 			cin >> customerIDCase;
-			mediaStore.getInfoAboutCustomer(customerIDCase);
+
+			clearScreen();
+
+			cout << "Info about customer: " << customerIDCase << endl;
+			mediaStore.getInfoAboutCustomer(customerIDCase); //TODO: Need to have error handling if customerID does not exist.
 			break;
 		}
 		if (subChoice!=0)
@@ -133,7 +140,7 @@ void storeHandler::addCustomerCase()
 	int age;
 	int customerID;
 
-	cout << "Firstname: ";
+	cout << "Firstname:";
 	cin >> firstName;
 
 	cout << "Surname:";
@@ -165,9 +172,14 @@ void storeHandler::removeCustomerCase()
 
 	if (!mediaStore.removeCustomer(customerID))
 	{
-		cout << "Customer does not exists or could not be removed..." << endl;
+		cout << '\n' << "ERROR: Customer does not exists or could not be removed..." << endl;
 	}
 	else {
-		cout << "Customer removed succesfully." << endl;
+		cout << '\n' << "Customer removed succesfully." << endl;
 	}
+}
+
+void storeHandler::clearScreen() // Function to clear screen so we dont need to type it everytime.
+{
+	cout << "\033[3J\033[H\033[2J"; // 'Clears' the screen.
 }

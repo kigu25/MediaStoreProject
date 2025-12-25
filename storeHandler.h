@@ -20,6 +20,7 @@ private:
 	void showMediaMenu();
 	void showRentalMenu();
 	void menuChoiceHandler(int menuChoice);
+	void clearScreen();
 
 
 	void addCustomerCase();
