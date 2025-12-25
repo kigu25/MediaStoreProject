@@ -1,5 +1,8 @@
 #pragma once
 #include "MediaStore.h"
+#include "Movie.h"
+#include "Book.h"
+#include "AudioBook.h"
 
 
 class storeHandler {
@@ -19,6 +22,7 @@ private:
 	void showMainMenu();
 	void showCustomerMenu();
 	void showMediaMenu();
+	void showAddMediaMenu();
 	void showRentalMenu();
 	void menuChoiceHandler(int menuChoice);
 	
@@ -27,6 +31,10 @@ private:
 	void removeCustomerCase();
 	void createRentalCase();
 	void returnRentalCase();
+
+	void addMovie();
+	void addBook();
+	void addAudiobook();
 
 
 	void clearScreen();

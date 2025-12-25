@@ -156,37 +156,71 @@ void storeHandler::showMediaMenu()
 			break;
 
 		case 1:
+			showAddMediaMenu();
+
+		case 2:
+			break;
+
+		case 3:
 			break;
 		}
+
+	if (subChoice != 0)
+	{
+		cout << '\n' << "Press enter to continue...";
+		cin.ignore(1000, '\n');
+		cin.get();
+	}
 
 	}
 }
 
 
+void storeHandler::showAddMediaMenu()
+{
+	int subChoice = -1;
+	while (subChoice != 0)
+	{
+		clearScreen();
 
+		cout << "--- Add media menu ---" << '\n';
 
+		cout << "1. Movie" << endl;
+		cout << "2. Book" << endl;
+		cout << "3. Audiobook" << endl;
+		cout << "0. Back" << endl;
 
+		cout << '\n' << "What do you want to add?" << endl;
+		cout << ": ";
+		cin >> subChoice;
 
+		switch (subChoice)
+		{
+		case 0:
+			break;
 
+		case 1:
+			addMovie();
+			break;
 
+		case 2:
+			addBook();
+			break;
 
+		case 3:
+			addAudiobook();
+			break;
+		}
 
+	if (subChoice != 0)
+	{
+		cout << '\n' << "Press enter to continue...";
+		cin.ignore(1000, '\n');
+		cin.get();
+	}
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+	}	
+}
 
 
 
@@ -300,7 +334,7 @@ void storeHandler::createRentalCase()
 	if (!mediaStore.createRental(mediaID, customerID))
 	{
 		clearScreen();
-		cout << "ERROR: Could not create rental... Scroll up to se errorcode." << endl;
+		cout << "ERROR: Could not create rental... Scroll up to see Errormessage." << endl;
 	}
 }
 
@@ -309,16 +343,115 @@ void storeHandler::returnRentalCase()
 	int mediaID;
 
 	clearScreen();
-	cout << "Enter the ID for the media you want to return." << endl;
+	cout << "Enter the ID for the media that's gonna be returned" << endl;
 	cout << ":";
 	cin >> mediaID;
 
 	if (mediaStore.returnRental(mediaID))
 	{
 		clearScreen();
-		cout << "Succesfully returned the rental with ID: " << mediaID << endl;
+		cout << "Succesfully returned the rental for mediaID: " << mediaID << endl;
 	}
 }
+
+void storeHandler::addMovie()
+{
+	string title;
+	string genre;
+	string director;
+	int mediaID;
+	int playTime;
+	
+	clearScreen();
+	cout << "-- Add Movie --" << endl;
+	cout << "\n" << "Title:";
+	cin >> title;
+	cout << "Genre:";
+	cin >> genre;
+	cout << "Director:";
+	cin >> director;
+	cout << "(random if blank) mediaID:";
+	cin >> mediaID;
+	cout << "Minutes:";
+	cin >> playTime;
+
+	Media* newMovie = new Movie(title, director, genre, playTime, mediaID);
+	if (!mediaStore.addMediaToHandler(newMovie))
+	{
+		cout << "ERROR: Could not add the movie..." << endl;
+		delete newMovie;
+	}
+	else {
+		cout << "Succesfully added " << newMovie->toString() << " to the store!" << endl;
+	}
+
+}
+
+void storeHandler::addBook()
+{
+	string title;
+	string genre;
+	string author;
+	int mediaID;
+	int nrOfPages;
+
+	clearScreen();
+	cout << "-- Add Book --" << endl;
+	cout << "\n" << "Title:";
+	cin >> title;
+	cout << "Genre:";
+	cin >> genre;
+	cout << "Author:";
+	cin >> author;
+	cout << "(random if blank) mediaID:"; // TODO: Random fungerar inte för vi måste ange värde för att trycka enter, måste fixas.
+	cin >> mediaID;
+	cout << "Number of pages:";
+	cin >> nrOfPages;
+
+	Media* newBook = new Book(title, author, genre, nrOfPages, mediaID);
+	if (!mediaStore.addMediaToHandler(newBook))
+	{
+		cout << "ERROR: Could not add the book." << endl;
+		delete newBook;
+	}
+	else {
+		cout << "Succesfully added " << newBook->toString() << " to the store!" << endl;
+	}
+}
+
+void storeHandler::addAudiobook()
+{
+	string title;
+	string genre;
+	string author;
+	int mediaID;
+	int playTime;
+
+	clearScreen();
+	cout << "-- Add Audiobook --" << endl;
+	cout << "\n" << "Title:";
+	cin >> title;
+	cout << "Genre:";
+	cin >> genre;
+	cout << "Author:";
+	cin >> author;
+	cout << "(random if blank) mediaID:"; // TODO: Random fungerar inte för vi måste ange värde för att trycka enter, måste fixas.
+	cin >> mediaID;
+	cout << "Minutes:";
+	cin >> playTime;
+
+	Media* newAudioBook = new AudioBook(title, author, genre, playTime, mediaID);
+	if (!mediaStore.addMediaToHandler(newAudioBook))
+	{
+		cout << "ERROR: Could not add the Audiobook." << endl;
+		delete newAudioBook;
+	}
+	else {
+		cout << "Succesfully added " << newAudioBook->toString() << " to the store!" << endl;
+	}
+}
+
+
 
 void storeHandler::clearScreen()
 {
