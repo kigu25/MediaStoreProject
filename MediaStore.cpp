@@ -27,16 +27,20 @@ MediaStore::~MediaStore()
 	CustomerVector.clear();
 }
 
-bool MediaStore::addCustomer(Customer* newCustomer)
+bool MediaStore::addCustomer(string firstName, string surname, int age, int customerID)
 {
-	if (newCustomer != nullptr)
+	if (getCustomerExists(customerID))
 	{
-		CustomerVector.push_back(newCustomer);
-		return true;
+		return false;
 	}
+
+	Customer* newCustomer = new Customer(firstName, surname, age, customerID); 
+
+	CustomerVector.push_back(newCustomer);
+	return true;
 	
-	return false;
 }
+	
 
 bool MediaStore::removeCustomer(int customerID)
 {

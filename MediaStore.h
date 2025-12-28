@@ -15,7 +15,7 @@ public:
 	MediaStore(MediaHandler& mediaHandler);
 	~MediaStore();
 
-	bool addCustomer(Customer* newCustomer);
+	bool addCustomer(string firstName, string surname, int age, int customerID);
 	bool removeCustomer(int customerID);
 	void getAllCustomers() const;
 	bool getCustomerExists(int customerID) const;

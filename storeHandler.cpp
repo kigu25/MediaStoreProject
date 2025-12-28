@@ -308,17 +308,13 @@ void storeHandler::addCustomerCase()
 		}
 	}
 
-	// Try to create object.
-	Customer* newCustomer = new Customer(firstName, surname, age, customerID);
-	clearScreen();
-	if (!mediaStore.addCustomer(newCustomer))
+	if (mediaStore.addCustomer(firstName, surname, age, customerID))
 	{
-		delete newCustomer;
-		cout << "Customer already exists or could not be added..." << endl;
-	}
-	else {
 		cout << "Customer added succesfully." << endl;
-	}
+
+	} else {
+		cout << "Customer already exists or could not be added..." << endl;
+			}
 }
 
 
