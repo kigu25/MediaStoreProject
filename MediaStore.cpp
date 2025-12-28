@@ -87,7 +87,13 @@ Customer* MediaStore::getCustomerIndex(int customerID) const
 void MediaStore::getInfoAboutCustomer(int customerID) const
 {
 	Customer* index = getCustomerIndex(customerID);
-	cout << index->CustomerToString() << endl;
+	if (index == nullptr)
+	{
+		cout << "Error: Please enter a valid customerID!";
+	} else {
+		cout << index->CustomerToString() << endl;
+	}
+	
 }
 
 bool MediaStore::getMediaAvailability(int mediaID)

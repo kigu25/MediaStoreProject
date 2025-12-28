@@ -108,7 +108,7 @@ void storeHandler::showCustomerMenu()
 			clearScreen();
 
 			cout << "Info about customer: " << customerIDCase << endl;
-			mediaStore.getInfoAboutCustomer(customerIDCase); //TODO: Need to have error handling if customerID does not exist.
+			mediaStore.getInfoAboutCustomer(customerIDCase);
 			break;
 		}
 		if (subChoice!=0)
