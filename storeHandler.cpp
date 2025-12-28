@@ -148,7 +148,7 @@ void storeHandler::showMediaMenu()
 			showAddMediaMenu();
 
 		case 2:
-			break;
+			break; // TODO: ADD REMOVE FEATURE.
 
 		case 3:
 			clearScreen();
@@ -156,13 +156,6 @@ void storeHandler::showMediaMenu()
 			mediaStore.getAllMediaInStore();
 			break;
 		}
-		if (subChoice != 0)
-		{
-			cout << '\n' << "Press enter to continue...";
-			cin.ignore(1000, '\n');
-			cin.get();
-		}
-
 	}
 }
 
@@ -403,7 +396,7 @@ void storeHandler::addBook()
 	cin >> genre;
 	cout << "Author:";
 	cin >> author;
-	cout << "(random if blank) mediaID:"; // TODO: Random fungerar inte för vi måste ange värde för att trycka enter, måste fixas.
+	cout << "mediaID(0 for random): "; // TODO: Random fungerar inte för vi måste ange värde för att trycka enter, måste fixas.
 	cin >> mediaID;
 	cout << "Number of pages:";
 	cin >> nrOfPages;
