@@ -75,8 +75,7 @@ void storeHandler::showCustomerMenu()
 		cout << "4. Get info aobut customer" << endl;
 		cout << "0. Back" << endl;
 
-		cout << '\n' << "What do you want to do?" << endl;
-		cout << ": ";
+		cout << '\n' << "What do you want to do?: " << endl;
 		cin >> subChoice;
 
 		switch (subChoice)
@@ -89,6 +88,8 @@ void storeHandler::showCustomerMenu()
 			break;
 
 		case 2:
+			clearScreen();
+			cout << "-- Remove a customer --" << '\n' << endl;
 			removeCustomerCase();
 			break;
 
@@ -255,7 +256,7 @@ void storeHandler::showRentalMenu()
 }
 
 
-// -- Longer code-blocks is placed here as functions to keep the code cleaner. --
+// -- Longer code-blocks is placed below as functions to keep the code cleaner.
 
 void storeHandler::addCustomerCase()
 {
@@ -263,6 +264,9 @@ void storeHandler::addCustomerCase()
 	string surname;
 	int age;
 	int customerID;
+
+	clearScreen();
+	cout << "-- Add a customer --" << '\n' << endl;
 
 	cout << "Firstname:";
 	cin >> firstName;
@@ -292,7 +296,11 @@ void storeHandler::addCustomerCase()
 void storeHandler::removeCustomerCase()
 {
 	int customerID = 0;
-	cout << "Enter the ID: ";
+
+	clearScreen();
+	cout << "-- Remove a customer --" << '\n' << endl;
+
+	cout << "Enter the customer's ID:";
 	cin >> customerID;
 
 	if (!mediaStore.removeCustomer(customerID))
@@ -300,7 +308,7 @@ void storeHandler::removeCustomerCase()
 		cout << '\n' << "ERROR: Customer does not exists or could not be removed..." << endl;
 	}
 	else {
-		cout << '\n' << "Customer removed succesfully." << endl;
+		cout << '\n' << "Customer removed succesfully from the system." << endl;
 	}
 }
 
@@ -310,6 +318,7 @@ void storeHandler::createRentalCase()
 	int mediaID;
 
 	clearScreen();
+	cout << "-- Create a rental --" << '\n' << endl;
 
 	cout << "MediaID:";
 	cin >> mediaID;
@@ -328,6 +337,8 @@ void storeHandler::returnRentalCase()
 	int mediaID;
 
 	clearScreen();
+	cout << "-- Return a rental --" << '\n' << endl;
+
 	cout << "Enter the ID for the media that's gonna be returned" << endl;
 	cout << ":";
 	cin >> mediaID;
@@ -348,6 +359,8 @@ void storeHandler::addMovie()
 	int playTime;
 	
 	clearScreen();
+	cout << "-- Add a movie to the store --" << '\n' << endl;
+
 	cout << "-- Add Movie --" << endl;
 	cout << "\n" << "Title:";
 	cin >> title;
@@ -381,6 +394,8 @@ void storeHandler::addBook()
 	int nrOfPages;
 
 	clearScreen();
+	cout << "-- Add a book to the store --" << '\n' << endl;
+
 	cout << "-- Add Book --" << endl;
 	cout << "\n" << "Title:";
 	cin >> title;
@@ -413,7 +428,8 @@ void storeHandler::addAudiobook()
 	int playTime;
 
 	clearScreen();
-	cout << "-- Add Audiobook --" << endl;
+	cout << "-- Add a audiobook to the store --" << '\n' << endl;
+
 	cout << "\n" << "Title:";
 	cin >> title;
 	cout << "Genre:";
