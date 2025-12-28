@@ -34,7 +34,8 @@ public:
 	void saveRentalToFile(int mediaID, int customerID); 
 	void removeRentalFromFile(int mediaID);
 	void getAllRentalsFromFile() const;
-
+	void loadAllRentalsFromFile();
+	
 
 
 private:
@@ -48,10 +49,9 @@ private:
 
 	MediaHandler& mediaHandler;
 
+
+	void createRentalFromFile(int mediaID, int customerID);
 	void expandArray();
 	void shrinkArray();
-
-
-
-
+	
 };

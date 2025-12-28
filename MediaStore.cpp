@@ -150,13 +150,15 @@ bool MediaStore::createRental(int mediaID, int customerID)
 
 			cout << "Succesfully rented media: " << mediaID << " to customer: "<< customerID << endl;
 			return true;
-		}
-		else {
+
+		} else {
 			cout << "ERROR: Customer does not exist in the system." << endl;
+			return false;
 		}
-	}
-	else {
-		cout << "ERROR: Media already rented or does not exist." << endl;
+
+	} else {
+		cout << "ERROR: Media " << mediaID << " already rented or does not exist." << endl;
+		return false;
 	}
 	return false;
 }
@@ -286,6 +288,56 @@ void MediaStore::getAllRentalsFromFile() const
 		cout << "Could not read rentals from file, is searchPath correct?" << endl;
 	}
 }
+
+void MediaStore::loadAllRentalsFromFile()
+{
+	string line;
+
+	ifstream inreader;
+	inreader.open("data/rentals.txt");
+
+
+	if (inreader.is_open())
+	{
+		while (getline(inreader, line))
+		{
+			stringstream ss(line);
+			string temp;
+
+			getline(ss, temp, ';');
+			int mediaID = stoi(temp);
+
+			getline(ss, temp);
+			int customerID = stoi(temp);
+
+			createRentalFromFile(mediaID, customerID);
+		}
+	}
+	else {
+		cout << "Could not open the rentals.txt file..." << endl;
+		return;
+	}
+}
+
+void MediaStore::createRentalFromFile(int mediaID, int customerID)
+{
+	if (!getMediaAvailability(mediaID)) {
+		return;
+	}
+	if (!getCustomerExists(customerID)) {
+		return;
+	}
+	if (nrOfRentals >= rentalCapacity) {
+		expandArray();
+	}
+
+	pRentals[nrOfRentals] = new RentItem(customerID, mediaID);
+	nrOfRentals++;
+
+	Customer* customer = getCustomerIndex(customerID);
+	customer->setCustomerRentals(customer->getCustomerNrOfRentals() + 1);
+}
+
 
 void MediaStore::expandArray()
 {

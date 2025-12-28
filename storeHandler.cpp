@@ -56,6 +56,7 @@ void storeHandler::menuChoiceHandler(int menuChoice)
 	case 3:
 		showRentalMenu();
 		break;
+	
 	}
 }
 

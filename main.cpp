@@ -38,9 +38,9 @@ int main() {
 
 
 	
-
+	store1.loadAllRentalsFromFile();
 	storeHandler.storeLoop();
-
+	
 	
 	
 	

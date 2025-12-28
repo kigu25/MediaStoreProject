@@ -38,7 +38,7 @@ private:
 
 
 	void clearScreen();
-
+	
 
 	MediaStore& mediaStore;
 };
