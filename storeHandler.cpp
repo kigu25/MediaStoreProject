@@ -268,8 +268,10 @@ void storeHandler::addCustomerCase()
 {
 	string firstName;
 	string surname;
-	int age;
-	int customerID;
+	string ageStr;
+	string customerIDStr;
+	int age = 0;
+	int customerID = 0;
 
 	clearScreen();
 	cout << "-- Add a customer --" << '\n' << endl;
@@ -281,11 +283,34 @@ void storeHandler::addCustomerCase()
 	cin >> surname;
 
 	cout << "Age:";
-	cin >> age;
+	cin >> ageStr;
 
 	cout << "CustomerID:";
-	cin >> customerID;
+	cin >> customerIDStr;
 
+
+	// Error handling.
+	try
+	{
+		age = stoi(ageStr);
+		customerID = stoi(customerIDStr);
+
+	} catch (std::exception&) {
+		clearScreen();
+		cout << "ERROR: Only use numbers when entering Age & ID." << endl;
+		return;
+	}
+
+	for (char c : firstName)
+	{
+		if (!isalpha(c))
+		{
+			cout << "ERROR: Only enter alphabetical letters whe  entering names." << endl;
+			return;
+		}
+	}
+
+	// Try to create object.
 	Customer* newCustomer = new Customer(firstName, surname, age, customerID);
 	clearScreen();
 	if (!mediaStore.addCustomer(newCustomer))
