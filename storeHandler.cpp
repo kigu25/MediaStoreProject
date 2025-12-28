@@ -374,7 +374,7 @@ void storeHandler::addMovie()
 	cin >> genre;
 	cout << "Director:";
 	cin >> director;
-	cout << "(random if blank) mediaID:";
+	cout << "mediaID (0 for random): ";
 	cin >> mediaID;
 	cout << "Minutes:";
 	cin >> playTime;
@@ -409,7 +409,7 @@ void storeHandler::addBook()
 	cin >> genre;
 	cout << "Author:";
 	cin >> author;
-	cout << "mediaID(0 for random): "; // TODO: Random fungerar inte för vi måste ange värde för att trycka enter, måste fixas.
+	cout << "mediaID (0 for random): ";
 	cin >> mediaID;
 	cout << "Number of pages:";
 	cin >> nrOfPages;
@@ -442,7 +442,7 @@ void storeHandler::addAudiobook()
 	cin >> genre;
 	cout << "Author:";
 	cin >> author;
-	cout << "(random if blank) mediaID:"; // TODO: Random fungerar inte för vi måste ange värde för att trycka enter, måste fixas.
+	cout << "mediaID (0 for random): ";
 	cin >> mediaID;
 	cout << "Minutes:";
 	cin >> playTime;
