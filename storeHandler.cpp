@@ -19,7 +19,7 @@ void storeHandler::storeLoop()
 		clearScreen();
 
 		showMainMenu();
-		cout << '\n' << "What do you want to do? ";
+		cout << '\n' << "What do you want to do? :";
 		cin >> this->menuChoice;
 		menuChoiceHandler(menuChoice);
 	}
@@ -32,7 +32,7 @@ void storeHandler::showMainMenu()
 	cout << '\n' << "1. Handle customers" << endl;
 	cout << "2. Handle media items" << endl;
 	cout << "3. Handle rentals" << endl;
-	cout << '\n' << "0. Exit program" << endl;
+	cout << "0. Exit program" << endl;
 
 }
 
@@ -75,7 +75,7 @@ void storeHandler::showCustomerMenu()
 		cout << "4. Get info aobut customer" << endl;
 		cout << "0. Back" << endl;
 
-		cout << '\n' << "What do you want to do?: " << endl;
+		cout << '\n' << "What do you want to do? :";
 		cin >> subChoice;
 
 		switch (subChoice)
