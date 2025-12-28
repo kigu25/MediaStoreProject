@@ -148,13 +148,26 @@ void storeHandler::showMediaMenu()
 			showAddMediaMenu();
 
 		case 2:
-			break; // TODO: ADD REMOVE FEATURE.
+			int mediaID;
+
+			clearScreen();
+			cout << "Enter the ID to be removed: ";
+			cin >> mediaID;
+
+			mediaStore.removeMediaFromHandler(mediaID);
+			break;
 
 		case 3:
 			clearScreen();
 			cout << "All medias currently in the store: " << '\n' << endl;
 			mediaStore.getAllMediaInStore();
 			break;
+		}
+		if (subChoice != 0)
+		{
+			cout << '\n' << "Press enter to continue...";
+			cin.ignore(1000, '\n');
+			cin.get();
 		}
 	}
 }

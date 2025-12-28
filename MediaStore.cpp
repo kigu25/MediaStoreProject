@@ -117,6 +117,11 @@ bool MediaStore::addMediaToHandler(Media* newMedia)
 	return mediaHandler.addMedia(newMedia);
 }
 
+bool MediaStore::removeMediaFromHandler(int mediaID)
+{
+	return mediaHandler.removeMedia(mediaID);
+}
+
 bool MediaStore::createRental(int mediaID, int customerID)
 {
 

@@ -26,6 +26,7 @@ public:
 	bool getMediaAvailability(int mediaID);
 	void getAllMediaInStore();
 	bool addMediaToHandler(Media* newMedia);
+	bool removeMediaFromHandler(int mediaID);
 	
 	bool createRental(int mediaID, int customerID);
 	bool returnRental(int mediaID);
