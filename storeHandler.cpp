@@ -19,7 +19,7 @@ void storeHandler::storeLoop()
 		clearScreen();
 
 		showMainMenu();
-		cout << '\n' << "What do you want to do? :";
+		cout << '\n' << "What do you want to do? : ";
 		cin >> this->menuChoice;
 		menuChoiceHandler(menuChoice);
 	}
@@ -29,7 +29,7 @@ void storeHandler::storeLoop()
 void storeHandler::showMainMenu()
 {
 	cout << "-- Storehandler --" << endl;
-	cout << '\n' << "1. Handle customers" << endl;
+	cout << "1. Handle customers" << endl;
 	cout << "2. Handle media items" << endl;
 	cout << "3. Handle rentals" << endl;
 	cout << "0. Exit program" << endl;
@@ -75,7 +75,7 @@ void storeHandler::showCustomerMenu()
 		cout << "4. Get info aobut customer" << endl;
 		cout << "0. Back" << endl;
 
-		cout << '\n' << "What do you want to do? :";
+		cout << '\n' << "What do you want to do? : ";
 		cin >> subChoice;
 
 		switch (subChoice)
@@ -135,8 +135,7 @@ void storeHandler::showMediaMenu()
 		cout << "3. List all media in store" << endl;
 		cout << '\n' << "0. Back" << endl;
 
-		cout << '\n' << "What do you want to do?" << endl;
-		cout << ": ";
+		cout << '\n' << "What do you want to do? : ";
 		cin >> subChoice;
 
 		switch (subChoice)
@@ -187,8 +186,7 @@ void storeHandler::showAddMediaMenu()
 		cout << "3. Audiobook" << endl;
 		cout << "0. Back" << endl;
 
-		cout << '\n' << "What do you want to add?" << endl;
-		cout << ": ";
+		cout << '\n' << "What do you want to add? : ";
 		cin >> subChoice;
 
 		switch (subChoice)
@@ -233,8 +231,7 @@ void storeHandler::showRentalMenu()
 		cout << "2. Return rental" << endl;
 		cout << '\n' << "0. Back" << endl;
 
-		cout << '\n' << "What do you want to do?" << endl;
-		cout << ": ";
+		cout << '\n' << "What do you want to do? : ";
 		cin >> subChoice;
 
 		switch (subChoice)
@@ -289,7 +286,7 @@ void storeHandler::addCustomerCase()
 	cin >> customerIDStr;
 
 
-	// Error handling.
+	// Fail-safe if input is not correct.
 	try
 	{
 		age = stoi(ageStr);
@@ -297,7 +294,7 @@ void storeHandler::addCustomerCase()
 
 	} catch (std::exception&) {
 		clearScreen();
-		cout << "ERROR: Only use numbers when entering Age & ID." << endl;
+		cout << '\n' << "ERROR: Only use numbers when entering Age & ID." << endl;
 		return;
 	}
 
@@ -305,7 +302,7 @@ void storeHandler::addCustomerCase()
 	{
 		if (!isalpha(c))
 		{
-			cout << "ERROR: Only enter alphabetical letters whe  entering names." << endl;
+			cout << '\n' << "ERROR: Only use alphabetical letters when entering first & surname" << endl;
 			return;
 		}
 	}
@@ -327,13 +324,28 @@ void storeHandler::addCustomerCase()
 void storeHandler::removeCustomerCase()
 {
 	int customerID = 0;
+	string customerIDStr = "";
+
 
 	clearScreen();
 	cout << "-- Remove a customer --" << '\n' << endl;
 
 	cout << "Enter the customer's ID:";
-	cin >> customerID;
+	cin >> customerIDStr;
 
+
+	// Fail-safe if input is not correct.
+	try
+	{
+		customerID = stoi(customerIDStr);
+
+	} catch (const std::exception&) {
+		clearScreen();
+		cout << '\n' << "ERROR: Only use numbers when entering customerID" << endl;
+		return;
+	}
+
+	// Try to remove customer from system.
 	if (!mediaStore.removeCustomer(customerID))
 	{
 		cout << '\n' << "ERROR: Customer does not exists or could not be removed..." << endl;
