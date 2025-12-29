@@ -17,27 +17,12 @@ int main() {
 	MediaStore store1(handler1);
 	storeHandler storeHandler(store1);
 
-	handler1.addMedia(new Movie("Batman", "Test", "action", 125, 2));
-	handler1.addMedia(new Movie("Batman", "Test", "action", 125, 2));
-	handler1.addMedia(new Movie("Batman", "Test", "action", 125));
-	handler1.addMedia(new Movie("Batman", "Test", "action", 125));
-	handler1.addMedia(new Movie("Batman", "Test", "action", 125));
-	handler1.addMedia(new Movie("Batman", "Test", "action", 125));
-	handler1.addMedia(new Movie("Batman", "Test", "action", 125, 66));
-	handler1.addMedia(new Movie("Batman", "Test", "action", 125));
-	handler1.addMedia(new Movie("Batman", "Test", "action", 125, 77));
-	handler1.addMedia(new Movie("Batman", "Test", "action", 125, 88));
-	handler1.addMedia(new Movie("Batman", "Test", "action", 125));
 
-
-
+	store1.loadAllMediaFromFile();
 	store1.loadAllCustomersFromFile();
 	store1.loadAllRentalsFromFile();
 	storeHandler.storeLoop();
-	
-	
-	
-	
+
 
 	return 0;
 }
