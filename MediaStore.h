@@ -46,6 +46,8 @@ public:
 	void saveCustomerToFile(Customer* newCustomer);
 	void removeCustomerFromFile(int customerID);
 	void loadAllCustomersFromFile();
+
+	void saveMediaToFile(Media* newMedia);
 	
 
 
@@ -55,6 +57,7 @@ private:
 	int nrOfRentals;
 	string rentalSearchPath;
 	string customerSearchPath;
+	string mediaSearchPath;
 
 	vector<Customer*> CustomerVector;
 	RentItem** pRentals = nullptr;

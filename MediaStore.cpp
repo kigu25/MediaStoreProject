@@ -8,6 +8,7 @@ MediaStore::MediaStore(MediaHandler& mediaHandler) : mediaHandler(mediaHandler)
 	this->nrOfRentals = 0;
 	this->rentalSearchPath = "Data/rentals.txt";
 	this->customerSearchPath = "Data/customers.txt";
+	this->mediaSearchPath = "Data/media.txt";
 
 	pRentals = new RentItem * [rentalCapacity] {};
 	CustomerVector.reserve(10);
@@ -111,6 +112,7 @@ bool MediaStore::addMovie(const string& title, const string& director, const str
 		delete newMovie;
 		return false;
 	}
+	saveMediaToFile(newMovie);
 	return true;
 }
 
@@ -122,6 +124,7 @@ bool MediaStore::addBook(const string& title, const string& author, const string
 		delete newBook;
 		return false;
 	}
+	saveMediaToFile(newBook);
 	return true;
 }
 
@@ -133,6 +136,7 @@ bool MediaStore::addAudioBook(const string& title, const string& author, const s
 		delete newAudioBook;
 		return false;
 	}
+	saveMediaToFile(newAudioBook);
 	return true;
 }
 
@@ -459,6 +463,55 @@ void MediaStore::loadAllCustomersFromFile()
 		return;
 	}
 }
+
+void MediaStore::saveMediaToFile(Media* newMedia)
+{
+	string mediaType = "";
+
+	ofstream fileHandler(mediaSearchPath, ios::app);
+	if (fileHandler.is_open())
+	{
+		if (Book* temp = dynamic_cast<Book*>(newMedia))
+		{
+			mediaType = "Book";
+			fileHandler << mediaType << ";"
+				<< temp->getMediaID() << ";"
+				<< temp->getTitle() << ";" 
+				<< temp->getAuthor() << ";"
+				<< temp->getGenre() << ";"
+				<< temp->getNrOfPages() << ";" 
+				<< endl;
+		}
+		else if (Movie* temp = dynamic_cast<Movie*>(newMedia))
+		{
+			mediaType = "Movie";
+			fileHandler << mediaType << ";"
+				<< temp->getMediaID() << ";"
+				<< temp->getTitle() << ";" 
+				<< temp->getDirector() << ";"
+				<< temp->getGenre() << ";" 
+				<< temp->getPlayTime() << ";"
+				<< endl;
+		}
+		else if (AudioBook* temp = dynamic_cast<AudioBook*>(newMedia))
+		{
+			mediaType = "Audiobook";
+			fileHandler << mediaType << ";"
+				<< temp->getMediaID() << ";"
+				<< temp->getTitle() << ";"
+				<< temp->getAuthor() << ";"
+				<< temp->getGenre() << ";"
+				<< temp->getPlayTime() << ";"
+				<< endl;
+		}
+
+		fileHandler.close();
+	}
+	else {
+		cout << "Could not open the file... please contact admin." << endl;
+	}
+}
+
 
 
 void MediaStore::createCustomerFromFile(string firstName, string surname, int age, int customerID)
