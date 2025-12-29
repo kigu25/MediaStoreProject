@@ -106,6 +106,11 @@ void MediaStore::getInfoAboutCustomer(int customerID) const
 
 bool MediaStore::addMovie(const string& title, const string& director, const string& genre, int playTime, int mediaID)
 {
+	if (mediaHandler.mediaExists(mediaID))
+	{
+		return false;
+	}
+
 	Movie* newMovie = new Movie(title, director, genre, playTime, mediaID);
 	if (!mediaHandler.addMedia(newMovie))
 	{
@@ -118,6 +123,11 @@ bool MediaStore::addMovie(const string& title, const string& director, const str
 
 bool MediaStore::addBook(const string& title, const string& author, const string& genre, int nrOfPages, int mediaID)
 {
+	if (mediaHandler.mediaExists(mediaID))
+	{
+		return false;
+	}
+
 	Book* newBook = new Book(title, author, genre, nrOfPages, mediaID);
 	if (!mediaHandler.addMedia(newBook))
 	{
@@ -130,6 +140,11 @@ bool MediaStore::addBook(const string& title, const string& author, const string
 
 bool MediaStore::addAudioBook(const string& title, const string& author, const string& genre, int playTime, int mediaID)
 {
+	if (mediaHandler.mediaExists(mediaID))
+	{
+		return false;
+	}
+
 	AudioBook* newAudioBook = new AudioBook(title, author, genre, playTime, mediaID);
 	if (!mediaHandler.addMedia(newAudioBook))
 	{
@@ -567,6 +582,46 @@ void MediaStore::removeMediaFromFile(int mediaID)
 	}
 }
 
+void MediaStore::loadAllMediaFromFile()
+{
+	string line;
+
+	ifstream inreader;
+	inreader.open(mediaSearchPath);
+
+	if (inreader.is_open())
+	{
+		while (getline(inreader, line))
+		{
+			stringstream ss(line);
+			string temp;
+
+			getline(ss, temp, ';');
+			string mediaType = temp;
+
+			getline(ss, temp, ';');
+			int mediaID = stoi(temp);
+
+			getline(ss, temp, ';');
+			string title = temp;
+
+			getline(ss, temp, ';');
+			string person = temp;
+
+			getline(ss, temp, ';');
+			string genre = temp;
+
+			getline(ss, temp, ';');
+			int length = stoi(temp);
+
+			createMediaFromFile(mediaType, title, person, genre, length, mediaID);
+		}
+	}
+	else {
+		cout << "Could not open the media.txt file..." << endl;
+		return;
+	}
+}
 
 
 void MediaStore::createCustomerFromFile(string firstName, string surname, int age, int customerID)
@@ -596,6 +651,24 @@ void MediaStore::createRentalFromFile(int mediaID, int customerID)
 
 	Customer* customer = getCustomerIndex(customerID);
 	customer->setCustomerRentals(customer->getCustomerNrOfRentals() + 1);
+}
+
+
+void MediaStore::createMediaFromFile(string mediaType, string title, string person, string genre, int length, int mediaID)
+{
+
+	if (mediaType == "Movie")
+	{
+		addMovie(title, person, genre, length, mediaID);
+	}
+	else if (mediaType == "Book")
+	{
+		addBook(title, person, genre, length, mediaID);
+	}
+	else if (mediaType == "Audiobook")
+	{
+		addAudioBook(title, person, genre, length, mediaID);
+	}
 }
 
 

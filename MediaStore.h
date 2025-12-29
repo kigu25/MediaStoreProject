@@ -49,6 +49,7 @@ public:
 
 	void saveMediaToFile(Media* newMedia);
 	void removeMediaFromFile(int mediaID);
+	void loadAllMediaFromFile();
 	
 
 
@@ -67,6 +68,7 @@ private:
 
 	void createCustomerFromFile(string firstName, string surname, int age, int customerID);
 	void createRentalFromFile(int mediaID, int customerID);
+	void createMediaFromFile(string mediaType, string title, string author, string genre, int lenght, int mediaID);
 	void expandArray();
 	void shrinkArray();
 	
