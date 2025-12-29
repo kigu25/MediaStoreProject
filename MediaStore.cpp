@@ -169,7 +169,13 @@ bool MediaStore::removeMediaFromHandler(int mediaID)
 	{
 		return false;
 	}
-	return mediaHandler.removeMedia(mediaID);
+	if (!mediaHandler.removeMedia(mediaID))
+	{
+		return false;
+	}
+
+	removeMediaFromFile(mediaID);
+	return true;
 }
 
 bool MediaStore::createRental(int mediaID, int customerID)
@@ -509,6 +515,55 @@ void MediaStore::saveMediaToFile(Media* newMedia)
 	}
 	else {
 		cout << "Could not open the file... please contact admin." << endl;
+	}
+}
+
+void MediaStore::removeMediaFromFile(int mediaID)
+{
+	ifstream inReader(mediaSearchPath);
+	ofstream outReader("data/mediaTEMP.txt");
+
+	string line;
+	bool removedLine = false;
+
+	if (inReader.is_open() && outReader.is_open())
+	{
+		while (getline(inReader, line))
+		{
+			stringstream ss;
+			ss << line;
+
+			string idFinder;
+			getline(ss, idFinder, ';'); // Ignore mediaType
+
+			getline(ss, idFinder, ';'); // This is what we want.
+			int mediaIDFromFile = stoi(idFinder);
+
+			if (mediaIDFromFile == mediaID)
+			{
+				removedLine = true;
+				continue; // skippar att skriva denna rad till temp / Den rad som matcher ID vill vi continue för att "radera".
+			}
+
+			outReader << line << endl;
+		}
+		inReader.close();
+		outReader.close();
+
+		if (removedLine)
+		{
+			remove(mediaSearchPath.c_str());
+			if (rename("data/mediaTEMP.txt", mediaSearchPath.c_str()) != 0)
+			{
+				cout << "ERROR: Could not rename rental files..." << endl;
+			}
+		}
+		else {
+			remove("data/mediaTEMP.txt");
+		}
+	}
+	else {
+		cout << "Could not open the files..." << endl;
 	}
 }
 

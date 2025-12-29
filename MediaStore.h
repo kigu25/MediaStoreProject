@@ -48,6 +48,7 @@ public:
 	void loadAllCustomersFromFile();
 
 	void saveMediaToFile(Media* newMedia);
+	void removeMediaFromFile(int mediaID);
 	
 
 
