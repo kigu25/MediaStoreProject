@@ -45,7 +45,7 @@ public:
 
 	void saveCustomerToFile(Customer* newCustomer);
 	void removeCustomerFromFile(int customerID);
-	void loadAllCustomersFromFile() const;
+	void loadAllCustomersFromFile();
 	
 
 
@@ -61,6 +61,7 @@ private:
 
 	MediaHandler& mediaHandler;
 
+	void createCustomerFromFile(string firstName, string surname, int age, int customerID);
 	void createRentalFromFile(int mediaID, int customerID);
 	void expandArray();
 	void shrinkArray();

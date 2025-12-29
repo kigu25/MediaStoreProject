@@ -31,14 +31,7 @@ int main() {
 
 
 
-	store1.addCustomer("TEST3", "Tester3", 23, 1);
-	store1.addCustomer("TEST3", "Tester3", 23, 2);
-	store1.addCustomer("TEST3", "Tester3", 23, 9);
-	store1.addCustomer("TEST2", "Tester2", 23, 7);
-	store1.addCustomer("test1", "Tester1", 23, 5);
-
-
-	
+	store1.loadAllCustomersFromFile();
 	store1.loadAllRentalsFromFile();
 	storeHandler.storeLoop();
 	

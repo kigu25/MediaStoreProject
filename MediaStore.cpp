@@ -394,9 +394,9 @@ void MediaStore::removeCustomerFromFile(int customerID)
 			string idFinder;
 			getline(ss, idFinder, ';');
 
-			int mediaIDFromFile = stoi(idFinder);
+			int customerIDFromFile = stoi(idFinder);
 
-			if (mediaIDFromFile == customerID)
+			if (customerIDFromFile == customerID)
 			{
 				removedLine = true;
 				continue; // skippar att skriva denna rad till temp / Den rad som matcher ID vill vi continue för att "radera".
@@ -409,8 +409,8 @@ void MediaStore::removeCustomerFromFile(int customerID)
 
 		if (removedLine)
 		{
-			remove("data/customers.txt");
-			if (rename("data/customersTemp.txt", "data/customers.txt") != 0)
+			remove(customerSearchPath.c_str());
+			if (rename("data/customersTemp.txt", customerSearchPath.c_str()) != 0)
 			{
 				cout << "ERROR: Could not rename rental files..." << endl;
 			}
@@ -425,8 +425,50 @@ void MediaStore::removeCustomerFromFile(int customerID)
 }
 
 
-void MediaStore::loadAllCustomersFromFile() const
+void MediaStore::loadAllCustomersFromFile()
 {
+	string line;
+
+	ifstream inreader;
+	inreader.open(customerSearchPath);
+
+	if (inreader.is_open())
+	{
+		while (getline(inreader, line))
+		{
+			stringstream ss(line);
+			string temp;
+
+			getline(ss, temp);
+			int customerID = stoi(temp);
+
+			getline(ss, temp, ';');
+			string firstName = temp;
+
+			getline(ss, temp, ';');
+			string surname = temp;
+
+			getline(ss, temp, ';');
+			int age = stoi(temp);
+
+			createCustomerFromFile(firstName, surname, age, customerID);
+		}
+	}
+	else {
+		cout << "Could not open the rentals.txt file..." << endl;
+		return;
+	}
+}
+
+
+void MediaStore::createCustomerFromFile(string firstName, string surname, int age, int customerID)
+{
+	if (getCustomerExists(customerID))
+	{
+		return;
+	}
+	Customer* newCustomer = new Customer(firstName, surname, age, customerID);
+	CustomerVector.push_back(newCustomer);
 }
 
 void MediaStore::createRentalFromFile(int mediaID, int customerID)
