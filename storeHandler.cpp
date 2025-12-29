@@ -308,13 +308,14 @@ void storeHandler::addCustomerCase()
 		}
 	}
 
+	//Adding the customer after all "checks" have passed.
 	if (mediaStore.addCustomer(firstName, surname, age, customerID))
 	{
 		cout << "Customer added succesfully." << endl;
 
 	} else {
 		cout << "Customer already exists or could not be added..." << endl;
-			}
+	}
 }
 
 
@@ -413,14 +414,12 @@ void storeHandler::addMovie()
 	cout << "Minutes:";
 	cin >> playTime;
 
-	Media* newMovie = new Movie(title, director, genre, playTime, mediaID);
-	if (!mediaStore.addMediaToHandler(newMovie))
+	if (!mediaStore.addMovie(title, director, genre, playTime, mediaID))
 	{
-		cout << "ERROR: Could not add the movie..." << endl;
-		delete newMovie;
+		cout << "ERROR: Could not add the movie '" << title << "' to the store." << endl;
 	}
 	else {
-		cout << '\n' << "Succesfully added " << newMovie->toString() << " to the store!" << endl;
+		cout << '\n' << "Succesfully added '" << title << "' to the store." << endl;
 	}
 
 }
@@ -448,14 +447,13 @@ void storeHandler::addBook()
 	cout << "Number of pages:";
 	cin >> nrOfPages;
 
-	Media* newBook = new Book(title, author, genre, nrOfPages, mediaID);
-	if (!mediaStore.addMediaToHandler(newBook))
+	
+	if (!mediaStore.addBook(title, author, genre, nrOfPages, mediaID))
 	{
-		cout << "ERROR: Could not add the book." << endl;
-		delete newBook;
+		cout << '\n' << "ERROR: Could not add the book " << title << " to the store." << endl;
 	}
 	else {
-		cout << '\n' << "Succesfully added " << newBook->toString() << " to the store!" << endl;
+		cout << '\n' << "Succesfully added " << title << " to the store." << endl;
 	}
 }
 
@@ -481,14 +479,13 @@ void storeHandler::addAudiobook()
 	cout << "Minutes:";
 	cin >> playTime;
 
-	Media* newAudioBook = new AudioBook(title, author, genre, playTime, mediaID);
-	if (!mediaStore.addMediaToHandler(newAudioBook))
+	
+	if (!mediaStore.addAudioBook(title, author, genre, playTime, mediaID))
 	{
-		cout << "ERROR: Could not add the Audiobook." << endl;
-		delete newAudioBook;
+		cout << "ERROR: Could not add the audiobook '" << title << "' to the store." << endl;
 	}
 	else {
-		cout << '\n' << "Succesfully added " << newAudioBook->toString() << " to the store!" << endl;
+		cout << '\n' << "Succesfully added the audiobook '" << title << "' to the store." << endl;
 	}
 }
 

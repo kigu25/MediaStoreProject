@@ -5,6 +5,9 @@
 #include "RentItem.h"
 #include "MediaHandler.h"
 #include <fstream>
+#include "Book.h"
+#include "Movie.h"
+#include "AudioBook.h"
 
 
 
@@ -23,9 +26,13 @@ public:
 	void getInfoAboutCustomer(int customerID) const;
 
 
+	bool addMovie(const string& title, const string& director, const string& genre, int playTime, int mediaID);
+	bool addBook(const string& title, const string& author, const string& genre, int nrOfPages, int mediaID);
+	bool addAudioBook(const string& title, const string& author, const string& genre, int playTime, int mediaID);
+
 	bool getMediaAvailability(int mediaID);
 	void getAllMediaInStore();
-	bool addMediaToHandler(Media* newMedia);
+	
 	bool removeMediaFromHandler(int mediaID);
 	
 	bool createRental(int mediaID, int customerID);
@@ -49,6 +56,7 @@ private:
 
 	MediaHandler& mediaHandler;
 
+	bool addMediaToHandler(Media* newMedia);
 
 	void createRentalFromFile(int mediaID, int customerID);
 	void expandArray();

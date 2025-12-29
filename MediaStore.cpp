@@ -100,6 +100,39 @@ void MediaStore::getInfoAboutCustomer(int customerID) const
 	
 }
 
+bool MediaStore::addMovie(const string& title, const string& director, const string& genre, int playTime, int mediaID)
+{
+	Movie* newMovie = new Movie(title, director, genre, playTime, mediaID);
+	if (mediaHandler.addMedia(newMovie))
+	{
+		delete newMovie;
+		return false;
+	}
+	return true;
+}
+
+bool MediaStore::addBook(const string& title, const string& author, const string& genre, int nrOfPages, int mediaID)
+{
+	Book* newBook = new Book(title, author, genre, nrOfPages, mediaID);
+	if (!mediaHandler.addMedia(newBook))
+	{
+		delete newBook;
+		return false;
+	}
+	return true;
+}
+
+bool MediaStore::addAudioBook(const string& title, const string& author, const string& genre, int playTime, int mediaID)
+{
+	AudioBook* newAudioBook = new AudioBook(title, author, genre, playTime, mediaID);
+	if (!mediaHandler.addMedia(newAudioBook))
+	{
+		delete newAudioBook;
+		return false;
+	}
+	return true;
+}
+
 bool MediaStore::getMediaAvailability(int mediaID)
 {
 	if (!mediaHandler.mediaExists(mediaID))
