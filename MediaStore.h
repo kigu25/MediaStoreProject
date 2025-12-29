@@ -56,8 +56,6 @@ private:
 
 	MediaHandler& mediaHandler;
 
-	bool addMediaToHandler(Media* newMedia);
-
 	void createRentalFromFile(int mediaID, int customerID);
 	void expandArray();
 	void shrinkArray();

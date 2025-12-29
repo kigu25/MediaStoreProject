@@ -155,10 +155,6 @@ void MediaStore::getAllMediaInStore()
 	mediaHandler.getAllMedia();
 }
 
-bool MediaStore::addMediaToHandler(Media* newMedia)
-{
-	return mediaHandler.addMedia(newMedia);
-}
 
 bool MediaStore::removeMediaFromHandler(int mediaID)
 {
