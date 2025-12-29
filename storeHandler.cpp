@@ -154,13 +154,14 @@ void storeHandler::showMediaMenu()
 			clearScreen();
 			cout << "Enter the ID to be removed: ";
 			cin >> mediaID;
+			clearScreen();
 
 			if (mediaStore.removeMediaFromHandler(mediaID))
 			{
-				cout << '\n' << "Media with ID:" << mediaID << " succesfully removed from the store." << endl;
+				cout << "Media with ID:" << mediaID << " succesfully removed from the store." << endl;
 			}
 			else {
-				cout << '\n' << "Could not remove media with ID: " << mediaID << " from the store." << endl;
+				cout << "ERROR: Could not remove media with ID:" << mediaID << '\n' << "It's either currently rented or does not exist." << endl;
 			}
 			break;
 

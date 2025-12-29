@@ -162,6 +162,10 @@ bool MediaStore::addMediaToHandler(Media* newMedia)
 
 bool MediaStore::removeMediaFromHandler(int mediaID)
 {
+	if (!getMediaAvailability(mediaID))
+	{
+		return false;
+	}
 	return mediaHandler.removeMedia(mediaID);
 }
 
