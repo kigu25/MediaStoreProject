@@ -6,7 +6,7 @@ MediaStore::MediaStore(MediaHandler& mediaHandler) : mediaHandler(mediaHandler)
 {
 	this->rentalCapacity = 20;
 	this->nrOfRentals = 0;
-	this->searchPath = "Data/rentals.txt";
+	this->rentalSearchPath = "Data/rentals.txt";
 
 	pRentals = new RentItem * [rentalCapacity] {};
 	CustomerVector.reserve(10);
@@ -238,7 +238,7 @@ bool MediaStore::returnRental(int mediaID)
 
 void MediaStore::saveRentalToFile(int mediaID, int customerID)
 {
-	ofstream fileHandler(searchPath, ios::app);
+	ofstream fileHandler(rentalSearchPath, ios::app);
 	if (fileHandler.is_open())
 	{
 		fileHandler << mediaID << ";" << customerID << ";" << endl;
@@ -252,7 +252,7 @@ void MediaStore::saveRentalToFile(int mediaID, int customerID)
 
 void MediaStore::removeRentalFromFile(int mediaID)
 {
-	ifstream inReader(searchPath);
+	ifstream inReader(rentalSearchPath);
 	ofstream outReader("data/rentalsTemp.txt");
 
 	string line;
@@ -300,7 +300,7 @@ void MediaStore::removeRentalFromFile(int mediaID)
 
 void MediaStore::getAllRentalsFromFile() const //TODO: Används under test-fas. Ta bort för production
 {
-	ifstream fileHandler(searchPath);
+	ifstream fileHandler(rentalSearchPath);
 	if (fileHandler.is_open())
 	{
 		string line;
@@ -354,6 +354,29 @@ void MediaStore::loadAllRentalsFromFile()
 		cout << "Could not open the rentals.txt file..." << endl;
 		return;
 	}
+}
+
+void MediaStore::saveCustomersToFile(string firstName, string surname, int age, int customerID)
+{
+	ofstream fileHandler(rentalSearchPath, ios::app);
+	if (fileHandler.is_open())
+	{
+		fileHandler << mediaID << ";" << customerID << ";" << endl;
+		fileHandler.close();
+	}
+	else {
+		cout << "Could not open the file... please contact admin." << endl;
+	}
+
+}
+}
+
+void MediaStore::removeCustomersFromFile(int customerID)
+{
+}
+
+void MediaStore::loadAllCustomersFromFile() const
+{
 }
 
 void MediaStore::createRentalFromFile(int mediaID, int customerID)
