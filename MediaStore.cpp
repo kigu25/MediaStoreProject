@@ -7,6 +7,7 @@ MediaStore::MediaStore(MediaHandler& mediaHandler) : mediaHandler(mediaHandler)
 	this->rentalCapacity = 20;
 	this->nrOfRentals = 0;
 	this->rentalSearchPath = "Data/rentals.txt";
+	this->customerSearchPath = "Data/customers.txt";
 
 	pRentals = new RentItem * [rentalCapacity] {};
 	CustomerVector.reserve(10);
@@ -37,6 +38,7 @@ bool MediaStore::addCustomer(string firstName, string surname, int age, int cust
 	Customer* newCustomer = new Customer(firstName, surname, age, customerID); 
 
 	CustomerVector.push_back(newCustomer);
+	saveCustomerToFile(newCustomer);
 	return true;
 	
 }
@@ -50,6 +52,7 @@ bool MediaStore::removeCustomer(int customerID)
 		{
 			delete CustomerVector[i];
 			CustomerVector.erase(CustomerVector.begin() + i);
+			removeCustomerFromFile(customerID);
 			return true;
 		}
 	}
@@ -356,12 +359,14 @@ void MediaStore::loadAllRentalsFromFile()
 	}
 }
 
-void MediaStore::saveCustomersToFile(string firstName, string surname, int age, int customerID)
+void MediaStore::saveCustomerToFile(Customer* newCustomer)
 {
-	ofstream fileHandler(rentalSearchPath, ios::app);
+	ofstream fileHandler(customerSearchPath, ios::app);
 	if (fileHandler.is_open())
 	{
-		fileHandler << mediaID << ";" << customerID << ";" << endl;
+		fileHandler << newCustomer->getCustomerID() << ";" << newCustomer->getFirstname() << ";" << newCustomer->getSurname() << ";"
+			<< newCustomer->getAge() << ";" << endl; // TODO: ADD NrOfRentals later.
+
 		fileHandler.close();
 	}
 	else {
@@ -369,11 +374,56 @@ void MediaStore::saveCustomersToFile(string firstName, string surname, int age, 
 	}
 
 }
+
+
+void MediaStore::removeCustomerFromFile(int customerID)
+{
+	ifstream inReader(customerSearchPath);
+	ofstream outReader("data/customersTemp.txt");
+
+	string line;
+	bool removedLine = false;
+
+	if (inReader.is_open() && outReader.is_open())
+	{
+		while (getline(inReader, line))
+		{
+			stringstream ss;
+			ss << line;
+
+			string idFinder;
+			getline(ss, idFinder, ';');
+
+			int mediaIDFromFile = stoi(idFinder);
+
+			if (mediaIDFromFile == customerID)
+			{
+				removedLine = true;
+				continue; // skippar att skriva denna rad till temp / Den rad som matcher ID vill vi continue för att "radera".
+			}
+
+			outReader << line << endl;
+		}
+		inReader.close();
+		outReader.close();
+
+		if (removedLine)
+		{
+			remove("data/customers.txt");
+			if (rename("data/customersTemp.txt", "data/customers.txt") != 0)
+			{
+				cout << "ERROR: Could not rename rental files..." << endl;
+			}
+		}
+		else {
+			remove("data/customersTemp.txt");
+		}
+	}
+	else {
+		cout << "Could not open the files..." << endl;
+	}
 }
 
-void MediaStore::removeCustomersFromFile(int customerID)
-{
-}
 
 void MediaStore::loadAllCustomersFromFile() const
 {

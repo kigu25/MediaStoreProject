@@ -43,8 +43,8 @@ public:
 	void getAllRentalsFromFile() const; //TODO: Används under test-fas. Ta bort för production
 	void loadAllRentalsFromFile();
 
-	void saveCustomersToFile(string firstName, string surname, int age, int customerID);
-	void removeCustomersFromFile(int customerID);
+	void saveCustomerToFile(Customer* newCustomer);
+	void removeCustomerFromFile(int customerID);
 	void loadAllCustomersFromFile() const;
 	
 
@@ -54,6 +54,7 @@ private:
 	int rentalCapacity;
 	int nrOfRentals;
 	string rentalSearchPath;
+	string customerSearchPath;
 
 	vector<Customer*> CustomerVector;
 	RentItem** pRentals = nullptr;
