@@ -146,6 +146,7 @@ void storeHandler::showMediaMenu()
 
 		case 1:
 			showAddMediaMenu();
+			break;
 
 		case 2:
 			int mediaID;
@@ -154,7 +155,13 @@ void storeHandler::showMediaMenu()
 			cout << "Enter the ID to be removed: ";
 			cin >> mediaID;
 
-			mediaStore.removeMediaFromHandler(mediaID);
+			if (mediaStore.removeMediaFromHandler(mediaID))
+			{
+				cout << '\n' << "Media with ID:" << mediaID << " succesfully removed from the store." << endl;
+			}
+			else {
+				cout << '\n' << "Could not remove media with ID: " << mediaID << " from the store." << endl;
+			}
 			break;
 
 		case 3:
@@ -324,7 +331,6 @@ void storeHandler::removeCustomerCase()
 	int customerID = 0;
 	string customerIDStr = "";
 
-
 	clearScreen();
 	cout << "-- Remove a customer --" << '\n' << endl;
 
@@ -353,6 +359,7 @@ void storeHandler::removeCustomerCase()
 	}
 }
 
+
 void storeHandler::createRentalCase()
 {
 	int customerID;
@@ -373,6 +380,7 @@ void storeHandler::createRentalCase()
 	}
 }
 
+
 void storeHandler::returnRentalCase()
 {
 	int mediaID;
@@ -390,6 +398,7 @@ void storeHandler::returnRentalCase()
 		cout << "Succesfully returned the rental for mediaID: " << mediaID << endl;
 	}
 }
+
 
 void storeHandler::addMovie()
 {
@@ -421,8 +430,8 @@ void storeHandler::addMovie()
 	else {
 		cout << '\n' << "Succesfully added '" << title << "' to the store." << endl;
 	}
-
 }
+
 
 void storeHandler::addBook()
 {
@@ -457,6 +466,7 @@ void storeHandler::addBook()
 	}
 }
 
+
 void storeHandler::addAudiobook()
 {
 	string title;
@@ -479,7 +489,6 @@ void storeHandler::addAudiobook()
 	cout << "Minutes:";
 	cin >> playTime;
 
-	
 	if (!mediaStore.addAudioBook(title, author, genre, playTime, mediaID))
 	{
 		cout << "ERROR: Could not add the audiobook '" << title << "' to the store." << endl;
@@ -488,7 +497,6 @@ void storeHandler::addAudiobook()
 		cout << '\n' << "Succesfully added the audiobook '" << title << "' to the store." << endl;
 	}
 }
-
 
 
 void storeHandler::clearScreen()
