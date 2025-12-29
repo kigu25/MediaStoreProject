@@ -31,6 +31,7 @@ private:
 	void removeCustomerCase();
 	void createRentalCase();
 	void returnRentalCase();
+	
 
 	void addMovie();
 	void addBook();

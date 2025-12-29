@@ -298,7 +298,7 @@ void MediaStore::removeRentalFromFile(int mediaID)
 	}
 }
 
-void MediaStore::getAllRentalsFromFile() const
+void MediaStore::getAllRentalsFromFile() const //TODO: Används under test-fas. Ta bort för production
 {
 	ifstream fileHandler(searchPath);
 	if (fileHandler.is_open())

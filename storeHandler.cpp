@@ -238,6 +238,7 @@ void storeHandler::showRentalMenu()
 
 		cout << "1. Create a rental" << endl;
 		cout << "2. Return rental" << endl;
+		cout << "3. List all rentals" << endl;
 		cout << '\n' << "0. Back" << endl;
 
 		cout << '\n' << "What do you want to do? : ";
@@ -255,6 +256,10 @@ void storeHandler::showRentalMenu()
 
 		case 2:
 			returnRentalCase();
+			break;
+
+		case 3:
+			mediaStore.getAllRentalsFromFile();
 			break;
 		}
 
