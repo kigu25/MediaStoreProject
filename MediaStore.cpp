@@ -103,7 +103,7 @@ void MediaStore::getInfoAboutCustomer(int customerID) const
 bool MediaStore::addMovie(const string& title, const string& director, const string& genre, int playTime, int mediaID)
 {
 	Movie* newMovie = new Movie(title, director, genre, playTime, mediaID);
-	if (mediaHandler.addMedia(newMovie))
+	if (!mediaHandler.addMedia(newMovie))
 	{
 		delete newMovie;
 		return false;
