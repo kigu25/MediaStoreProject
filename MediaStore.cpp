@@ -655,20 +655,26 @@ void MediaStore::createRentalFromFile(int mediaID, int customerID)
 }
 
 
-void MediaStore::createMediaFromFile(string mediaType, string title, string person, string genre, int length, int mediaID)
+void MediaStore::restoreMediaFromFile(string mediaType, string title, string person, string genre, int length, int mediaID)
 {
+	Media* newMedia = nullptr;
 
 	if (mediaType == "Movie")
 	{
-		addMovie(title, person, genre, length, mediaID);
+		newMedia = new Movie(title, person, genre, length, mediaID);
 	}
 	else if (mediaType == "Book")
 	{
-		addBook(title, person, genre, length, mediaID);
+		newMedia = new Book(title, person, genre, length, mediaID);
 	}
 	else if (mediaType == "Audiobook")
 	{
-		addAudioBook(title, person, genre, length, mediaID);
+		newMedia = new AudioBook(title, person, genre, length, mediaID);
+	}
+
+	if (newMedia)
+	{
+		mediaHandler.addMedia(newMedia);
 	}
 }
 
