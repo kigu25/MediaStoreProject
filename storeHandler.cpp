@@ -316,13 +316,12 @@ void storeHandler::addCustomerCase()
 	{
 		if (!isalpha(c))
 		{
-			cout << '\n' << "ERROR: Only use alphabetical letters when entering names!" << endl;
+			cout << '\n' << "ERROR: Only use alphabetical letters when entering name!" << endl;
 			return;
 		}
 	}
 
 	//Adding the customer after all "checks" have passed.
-	
 	if (mediaStore.addCustomer(firstName, surname, age, customerID))
 	{
 		clearScreen();
@@ -381,11 +380,8 @@ void storeHandler::createRentalCase()
 	cout << "CustomerID:";
 	cin >> customerID;
 
-	if (!mediaStore.createRental(mediaID, customerID))
-	{
-		clearScreen();
-		cout << "ERROR: Could not create rental... Scroll up to see Errormessage." << endl;
-	}
+	clearScreen();
+	mediaStore.createRental(mediaID, customerID);
 }
 
 
