@@ -615,7 +615,7 @@ void MediaStore::loadAllMediaFromFile()
 			getline(ss, temp, ';');
 			int length = stoi(temp);
 
-			createMediaFromFile(mediaType, title, person, genre, length, mediaID);
+			restoreMediaFromFile(mediaType, title, person, genre, length, mediaID);
 		}
 	}
 	else {
