@@ -464,7 +464,7 @@ void MediaStore::loadAllCustomersFromFile()
 			stringstream ss(line);
 			string temp;
 
-			getline(ss, temp);
+			getline(ss, temp, ';');
 			int customerID = stoi(temp);
 
 			getline(ss, temp, ';');

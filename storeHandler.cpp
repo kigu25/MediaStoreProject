@@ -316,18 +316,20 @@ void storeHandler::addCustomerCase()
 	{
 		if (!isalpha(c))
 		{
-			cout << '\n' << "ERROR: Only use alphabetical letters when entering first & surname" << endl;
+			cout << '\n' << "ERROR: Only use alphabetical letters when entering names!" << endl;
 			return;
 		}
 	}
 
 	//Adding the customer after all "checks" have passed.
+	
 	if (mediaStore.addCustomer(firstName, surname, age, customerID))
 	{
+		clearScreen();
 		cout << "Customer added succesfully." << endl;
 
 	} else {
-		cout << "Customer already exists or could not be added..." << endl;
+		cout << '\n' << "ERROR: Customer already exists or could not be added..." << endl;
 	}
 }
 
@@ -394,8 +396,7 @@ void storeHandler::returnRentalCase()
 	clearScreen();
 	cout << "-- Return a rental --" << '\n' << endl;
 
-	cout << "Enter the ID for the media that's gonna be returned" << endl;
-	cout << ":";
+	cout << "Enter the ID for the media that's gonna be returned :";
 	cin >> mediaID;
 
 	if (mediaStore.returnRental(mediaID))
@@ -417,8 +418,7 @@ void storeHandler::addMovie()
 	clearScreen();
 	cout << "-- Add a movie to the store --" << '\n' << endl;
 
-	cout << "-- Add Movie --" << endl;
-	cout << "\n" << "Title:";
+	cout << "Title:";
 	cin >> title;
 	cout << "Genre:";
 	cin >> genre;
