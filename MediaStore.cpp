@@ -481,7 +481,7 @@ void MediaStore::loadAllCustomersFromFile()
 		}
 	}
 	else {
-		cout << "Could not open the rentals.txt file..." << endl;
+		cout << "Could not open the customer.txt file..." << endl;
 		return;
 	}
 }
