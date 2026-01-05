@@ -71,7 +71,7 @@ void storeHandler::showCustomerMenu()
 		cout << "--- Customer menu ---" << '\n' << endl;
 
 		cout << "1. Add customer" << endl;
-		cout << "2. Remove customer" << endl; // TODO: Should not be able to remove customer if rented obj.
+		cout << "2. Remove customer" << endl;
 		cout << "3. List all customers" << endl;
 		cout << "4. Get info aobut customer" << '\n' << endl;
 		cout << "0. Back" << endl;
@@ -380,12 +380,12 @@ void storeHandler::removeCustomerCase()
 	// Try to remove customer from system.
 	if (!mediaStore.removeCustomer(customerID))
 	{
-		cout << '\n' << "ERROR: Customer does not exists or could not be removed..." << endl;
+		cout << '\n' << "ERROR: Customer does not exists or have an active rental" << endl;
 	}
 	else {
 		clearScreen();
 		cout << "-- Remove a customer --" << endl;
-		cout << '\n' << "Customer removed succesfully from the system." << endl;
+		cout << '\n' << "Customer succesfully removed from the system." << endl;
 	}
 }
 

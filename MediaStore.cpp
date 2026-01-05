@@ -47,16 +47,23 @@ bool MediaStore::addCustomer(string firstName, string surname, int age, int cust
 
 bool MediaStore::removeCustomer(int customerID)
 {
+	
 	for (int i = 0; i < CustomerVector.size(); i++)
 	{
 		if (CustomerVector[i]->getCustomerID() == customerID)
 		{
+			if (CustomerVector[i]->getCustomerNrOfRentals() > 0)
+			{
+				return false;
+			}
+
 			delete CustomerVector[i];
 			CustomerVector.erase(CustomerVector.begin() + i);
 			removeCustomerFromFile(customerID);
 			return true;
 		}
 	}
+	
 	return false;
 }
 
