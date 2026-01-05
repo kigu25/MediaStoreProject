@@ -5,7 +5,6 @@ RentItem::RentItem(int customerID, int mediaID)
 {
 	this->customerID = customerID;
 	this->mediaID = mediaID;
-	this->rentalID = 0; //TODO: Generate rentalID for each obj.
 }
 
 RentItem::~RentItem()

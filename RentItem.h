@@ -13,7 +13,6 @@ public:
 
 
 private:
-	int rentalID;
 	int customerID;
 	int mediaID;
 };
