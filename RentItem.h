@@ -1,8 +1,6 @@
 #pragma once
 #include <string>
 
-
-
 class RentItem {
 
 public:
@@ -13,8 +11,8 @@ public:
 	int getRentedMediaID() const;
 	int getRentedCustomerID() const;
 
-private:
 
+private:
 	int rentalID;
 	int customerID;
 	int mediaID;

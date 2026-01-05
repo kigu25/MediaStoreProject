@@ -2,7 +2,6 @@
 #include "Media.h"
 
 class AudioBook : public Media {
-
 public:
 
 	AudioBook(string title, string author, string genre, int playTime, int mediaID = 0);
@@ -17,10 +16,8 @@ public:
 
 	string toString() const override;
 
-private:
 
+private:
 	int playTime;
 	string author;
-
-
 };

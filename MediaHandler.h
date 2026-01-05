@@ -24,9 +24,6 @@ public:
 	void getInfoAboutMedia(int ID) const;
 
 private:
-
 	int nrOfMedia;
-	
-
 	vector<Media*> mediaVector;
 };

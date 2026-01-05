@@ -52,9 +52,7 @@ public:
 	void loadAllMediaFromFile();
 	
 
-
 private:
-
 	int rentalCapacity;
 	int nrOfRentals;
 	string rentalSearchPath;

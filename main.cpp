@@ -18,7 +18,7 @@ int main() {
 	storeHandler storeHandler(store1);
 
 
-	store1.loadAllMediaFromFile(); //TODO: Just nu läser vi in media-obj OCH sparar samma objekt på nytt i txt filen. Måste fixas.
+	store1.loadAllMediaFromFile();
 	store1.loadAllCustomersFromFile();
 	store1.loadAllRentalsFromFile();
 	storeHandler.storeLoop();

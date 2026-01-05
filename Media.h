@@ -23,9 +23,7 @@ public:
 	virtual string toString() const = 0;
 
 
-
 private:
-
 	string title;
 	string genre;
 	int mediaID;

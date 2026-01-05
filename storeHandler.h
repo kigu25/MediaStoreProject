@@ -14,9 +14,7 @@ public:
 	void storeLoop();
 
 
-
 private:
-
 	bool running;
 	int menuChoice;
 	void showMainMenu();
@@ -26,20 +24,16 @@ private:
 	void showRentalMenu();
 	void menuChoiceHandler(int menuChoice);
 	
-
 	void addCustomerCase();
 	void removeCustomerCase();
 	void createRentalCase();
 	void returnRentalCase();
-	
 
 	void addMovie();
 	void addBook();
 	void addAudiobook();
 
-
 	void clearScreen();
 	
-
 	MediaStore& mediaStore;
 };
