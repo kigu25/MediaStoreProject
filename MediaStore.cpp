@@ -249,7 +249,7 @@ bool MediaStore::returnRental(int mediaID)
 			
 			//Decrement nrOfRentals on customer-obj.
 			Customer* index = getCustomerIndex(customerIDTemp);
-			index->setCustomerRentals(index->getCustomerNrOfRentals() - 1); //TODO: We've used this workaround twice, maybe create a function to increment / decrement rental count?
+			index->setCustomerRentals(index->getCustomerNrOfRentals() - 1);
 			
 			//remove the rental from our file.
 			removeRentalFromFile(mediaID);
@@ -330,29 +330,14 @@ void MediaStore::removeRentalFromFile(int mediaID)
 	}
 }
 
-void MediaStore::getAllRentalsFromFile() const //TODO: Används under test-fas. Ta bort för production
+void MediaStore::listAllActiveRentals() const
 {
-	ifstream fileHandler(rentalSearchPath);
-	if (fileHandler.is_open())
+	for (int i = 0; i < nrOfRentals; i++)
 	{
-		string line;
-		string mediaStr;
-		string customerStr;
-
-		while (getline(fileHandler, line))
-		{
-			stringstream ss;
-			ss << line;
-
-			getline(ss, mediaStr, ';');
-			getline(ss, customerStr, ';');
-
-			cout << "MediaID:" << mediaStr << " CustomerID:" << customerStr << endl;
-		}
-		fileHandler.close();
-	}
-	else {
-		cout << "Could not read rentals from file, is searchPath correct?" << endl;
+		int mediaID = pRentals[i]->getRentedMediaID();
+		int customerID = pRentals[i]->getRentedCustomerID();
+		
+		cout << "MediaID: " << mediaID << " -- customerID: " << customerID << endl;
 	}
 }
 

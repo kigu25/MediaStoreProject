@@ -40,7 +40,7 @@ public:
 
 	void saveRentalToFile(int mediaID, int customerID); 
 	void removeRentalFromFile(int mediaID);
-	void getAllRentalsFromFile() const; //TODO: Används under test-fas. Ta bort för production
+	void listAllActiveRentals() const;
 	void loadAllRentalsFromFile();
 
 	void saveCustomerToFile(Customer* newCustomer);

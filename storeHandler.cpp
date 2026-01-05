@@ -271,7 +271,7 @@ void storeHandler::showRentalMenu()
 			clearScreen();
 			cout << "--- List all rentals ---" << '\n' << endl;
 
-			mediaStore.getAllRentalsFromFile();
+			mediaStore.listAllActiveRentals();
 			break;
 		}
 
