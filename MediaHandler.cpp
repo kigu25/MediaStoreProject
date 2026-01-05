@@ -42,19 +42,28 @@ bool MediaHandler::mediaExists(int ID) const
 	return false;
 }
 
-bool MediaHandler::addMedia(Media* newMedia)
+bool MediaHandler::addNewMedia(Media* newMedia)
 {
 	if (newMedia == nullptr) // Fail-safe to not add nullptrs.
 	{
 		return false;
 	}
-
-	while (mediaExists(newMedia->getMediaID()) || newMedia->getMediaID() == 0) // To not have multiple Medias with the same ID & != 0.
-	{
-		newMedia->setMediaID(generateMediaID()); //SetID on obj to the return of generate function.
-	}
-	
+	newMedia->setMediaID(generateMediaID());
 	mediaVector.push_back(newMedia);
+	return true;
+}
+
+bool MediaHandler::addLoadedMedia(Media* loadedMedia)
+{
+	if (loadedMedia == nullptr) // Fail-safe
+	{
+		return false;
+	}
+	if (mediaExists(loadedMedia->getMediaID()) || loadedMedia->getMediaID() == 0)
+	{
+		return false;
+	}
+	mediaVector.push_back(loadedMedia);
 	return true;
 }
 
@@ -74,13 +83,13 @@ bool MediaHandler::removeMedia(int mediaID)
 
 int MediaHandler::generateMediaID()
 {
-	static int nextMediaID = 1; // TODO Denna ska anropa funktionen under och utgå från returvärdet från den.
-	return nextMediaID++;
-}
+	int ID;
+	do
+	{
+		ID = rand() % 100000 + 1;
+	} while (mediaExists(ID));
 
-int MediaHandler::getHighestIDFromFile() const // TODO implementera denna när vi har korrekt filläsning.
-{
-	return 0;
+	return ID;
 }
 
 void MediaHandler::getAllMedia() const

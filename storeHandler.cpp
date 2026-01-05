@@ -431,7 +431,6 @@ void storeHandler::addMovie()
 	string title;
 	string genre;
 	string director;
-	int mediaID;
 	int playTime;
 	
 	clearScreen();
@@ -443,12 +442,11 @@ void storeHandler::addMovie()
 	cin >> genre;
 	cout << "Director:";
 	cin >> director;
-	cout << "mediaID (0 for random): ";
-	cin >> mediaID;
+	
 	cout << "Minutes:";
 	cin >> playTime;
 
-	if (!mediaStore.addMovie(title, director, genre, playTime, mediaID))
+	if (!mediaStore.addMovie(title, director, genre, playTime))
 	{
 		cout << "ERROR: Could not add the movie '" << title << "' to the store." << endl;
 	}
@@ -458,12 +456,12 @@ void storeHandler::addMovie()
 }
 
 
+
 void storeHandler::addBook()
 {
 	string title;
 	string genre;
 	string author;
-	int mediaID;
 	int nrOfPages;
 
 	clearScreen();
@@ -476,13 +474,11 @@ void storeHandler::addBook()
 	cin >> genre;
 	cout << "Author:";
 	cin >> author;
-	cout << "mediaID (0 for random): ";
-	cin >> mediaID;
 	cout << "Number of pages:";
 	cin >> nrOfPages;
 
 	
-	if (!mediaStore.addBook(title, author, genre, nrOfPages, mediaID))
+	if (!mediaStore.addBook(title, author, genre, nrOfPages))
 	{
 		cout << '\n' << "ERROR: Could not add the book " << title << " to the store." << endl;
 	}
@@ -497,7 +493,6 @@ void storeHandler::addAudiobook()
 	string title;
 	string genre;
 	string author;
-	int mediaID;
 	int playTime;
 
 	clearScreen();
@@ -509,12 +504,10 @@ void storeHandler::addAudiobook()
 	cin >> genre;
 	cout << "Author:";
 	cin >> author;
-	cout << "mediaID (0 for random): ";
-	cin >> mediaID;
 	cout << "Minutes:";
 	cin >> playTime;
 
-	if (!mediaStore.addAudioBook(title, author, genre, playTime, mediaID))
+	if (!mediaStore.addAudioBook(title, author, genre, playTime))
 	{
 		cout << "ERROR: Could not add the audiobook '" << title << "' to the store." << endl;
 	}

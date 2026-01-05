@@ -26,9 +26,9 @@ public:
 	void getInfoAboutCustomer(int customerID) const;
 
 
-	bool addMovie(const string& title, const string& director, const string& genre, int playTime, int mediaID);
-	bool addBook(const string& title, const string& author, const string& genre, int nrOfPages, int mediaID);
-	bool addAudioBook(const string& title, const string& author, const string& genre, int playTime, int mediaID);
+	bool addMovie(const string& title, const string& director, const string& genre, int playTime);
+	bool addBook(const string& title, const string& author, const string& genre, int nrOfPages);
+	bool addAudioBook(const string& title, const string& author, const string& genre, int playTime);
 
 	bool getMediaAvailability(int mediaID);
 	void getAllMediaInStore();

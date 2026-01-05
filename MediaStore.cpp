@@ -104,10 +104,10 @@ void MediaStore::getInfoAboutCustomer(int customerID) const
 	
 }
 
-bool MediaStore::addMovie(const string& title, const string& director, const string& genre, int playTime, int mediaID)
+bool MediaStore::addMovie(const string& title, const string& director, const string& genre, int playTime)
 {
-	Movie* newMovie = new Movie(title, director, genre, playTime, mediaID);
-	if (!mediaHandler.addMedia(newMovie))
+	Movie* newMovie = new Movie(title, director, genre, playTime);
+	if (!mediaHandler.addNewMedia(newMovie))
 	{
 		delete newMovie;
 		return false;
@@ -116,10 +116,10 @@ bool MediaStore::addMovie(const string& title, const string& director, const str
 	return true;
 }
 
-bool MediaStore::addBook(const string& title, const string& author, const string& genre, int nrOfPages, int mediaID)
+bool MediaStore::addBook(const string& title, const string& author, const string& genre, int nrOfPages)
 {
-	Book* newBook = new Book(title, author, genre, nrOfPages, mediaID);
-	if (!mediaHandler.addMedia(newBook))
+	Book* newBook = new Book(title, author, genre, nrOfPages);
+	if (!mediaHandler.addNewMedia(newBook))
 	{
 		delete newBook;
 		return false;
@@ -128,10 +128,10 @@ bool MediaStore::addBook(const string& title, const string& author, const string
 	return true;
 }
 
-bool MediaStore::addAudioBook(const string& title, const string& author, const string& genre, int playTime, int mediaID)
+bool MediaStore::addAudioBook(const string& title, const string& author, const string& genre, int playTime)
 {
-	AudioBook* newAudioBook = new AudioBook(title, author, genre, playTime, mediaID);
-	if (!mediaHandler.addMedia(newAudioBook))
+	AudioBook* newAudioBook = new AudioBook(title, author, genre, playTime);
+	if (!mediaHandler.addNewMedia(newAudioBook))
 	{
 		delete newAudioBook;
 		return false;
@@ -640,24 +640,25 @@ void MediaStore::createRentalFromFile(int mediaID, int customerID)
 
 void MediaStore::restoreMediaFromFile(string mediaType, string title, string person, string genre, int length, int mediaID)
 {
-	Media* newMedia = nullptr;
+	Media* loadedMedia = nullptr;
 
 	if (mediaType == "Movie")
 	{
-		newMedia = new Movie(title, person, genre, length, mediaID);
+		loadedMedia = new Movie(title, person, genre, length, mediaID);
 	}
 	else if (mediaType == "Book")
 	{
-		newMedia = new Book(title, person, genre, length, mediaID);
+		loadedMedia = new Book(title, person, genre, length, mediaID);
 	}
 	else if (mediaType == "Audiobook")
 	{
-		newMedia = new AudioBook(title, person, genre, length, mediaID);
+		loadedMedia = new AudioBook(title, person, genre, length, mediaID);
 	}
 
-	if (newMedia)
+	if (!mediaHandler.addLoadedMedia(loadedMedia))
 	{
-		mediaHandler.addMedia(newMedia);
+		delete loadedMedia;
+		cout << "ERROR: Failed to restore the media with ID: " << mediaID << endl;
 	}
 }
 
