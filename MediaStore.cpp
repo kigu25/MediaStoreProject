@@ -101,14 +101,25 @@ Customer* MediaStore::getCustomerIndex(int customerID) const
 
 void MediaStore::getInfoAboutCustomer(int customerID) const
 {
-	Customer* index = getCustomerIndex(customerID);
-	if (index == nullptr)
+	Customer* customer = getCustomerIndex(customerID);
+	if (customer == nullptr)
 	{
 		cout << "Error: Please enter a valid customerID!";
+		return;
+
 	} else {
-		cout << index->CustomerToString() << endl;
+		cout << customer->CustomerToString() << endl;
 	}
-	
+
+	for (int i = 0; i < nrOfRentals; i++)
+	{
+		if (pRentals[i]->getRentedCustomerID() == customerID)
+		{
+			int mediaID = pRentals[i]->getRentedMediaID();
+			mediaHandler.getInfoAboutMedia(mediaID);
+		}
+	}
+
 }
 
 bool MediaStore::addMovie(const string& title, const string& director, const string& genre, int playTime)
