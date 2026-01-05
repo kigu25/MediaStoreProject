@@ -335,8 +335,6 @@ void MediaStore::getAllRentalsFromFile() const //TODO: Används under test-fas. T
 		string line;
 		string mediaStr;
 		string customerStr;
-		
-		cout << "All rented objects:" << endl;
 
 		while (getline(fileHandler, line))
 		{
@@ -550,7 +548,7 @@ void MediaStore::removeMediaFromFile(int mediaID)
 			ss << line;
 
 			string idFinder;
-			getline(ss, idFinder, ';'); // Ignore mediaType
+			getline(ss, idFinder, ';'); // Ignore the first data in line (mediaType)
 
 			getline(ss, idFinder, ';'); // This is what we want.
 			int mediaIDFromFile = stoi(idFinder);
@@ -558,7 +556,7 @@ void MediaStore::removeMediaFromFile(int mediaID)
 			if (mediaIDFromFile == mediaID)
 			{
 				removedLine = true;
-				continue; // skippar att skriva denna rad till temp / Den rad som matcher ID vill vi continue för att "radera".
+				continue; // Here is where we skip the line that we want to remove.
 			}
 
 			outReader << line << endl;

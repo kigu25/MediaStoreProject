@@ -51,8 +51,8 @@ int Customer::getCustomerNrOfRentals() const
 string Customer::CustomerToString() const
 {
     stringstream ss;
-    ss << this->firstName << " " << this->surname <<
-        " age:" << this->age << " ID:" << this->customerID << " NrOfRentals:" << this->customerRentals << endl;
+    ss << "ID:" << this->customerID << " " << this->firstName <<
+        " " << this->surname << " age:" << this->age << " rentals:" << this->customerRentals << endl;
 
     return ss.str();
 }

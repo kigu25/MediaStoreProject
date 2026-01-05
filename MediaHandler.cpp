@@ -87,7 +87,7 @@ void MediaHandler::getAllMedia() const
 {
 	for (int i = 0; i < mediaVector.size(); i++)
 	{
-		cout << mediaVector[i]->toString() << endl;
+		cout << mediaVector[i]->toString() << '\n' << endl;
 	}
 }
 

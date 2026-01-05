@@ -28,10 +28,10 @@ void storeHandler::storeLoop()
 
 void storeHandler::showMainMenu()
 {
-	cout << "-- Storehandler --" << endl;
+	cout << "-- Storehandler --" << '\n' << endl;
 	cout << "1. Handle customers" << endl;
 	cout << "2. Handle media items" << endl;
-	cout << "3. Handle rentals" << endl;
+	cout << "3. Handle rentals" << '\n' << endl;
 	cout << "0. Exit program" << endl;
 
 }
@@ -68,12 +68,12 @@ void storeHandler::showCustomerMenu()
 	{
 		clearScreen();
 
-		cout << "--- Customer menu ---" << '\n';
+		cout << "--- Customer menu ---" << '\n' << endl;
 
 		cout << "1. Add customer" << endl;
-		cout << "2. Remove customer" << endl;
+		cout << "2. Remove customer" << endl; // TODO: Should not be able to remove customer if rented obj.
 		cout << "3. List all customers" << endl;
-		cout << "4. Get info aobut customer" << endl;
+		cout << "4. Get info aobut customer" << '\n' << endl;
 		cout << "0. Back" << endl;
 
 		cout << '\n' << "What do you want to do? : ";
@@ -102,16 +102,19 @@ void storeHandler::showCustomerMenu()
 
 		case 4:
 			int customerIDCase = 0;
+			clearScreen();
 
+			cout << "--- Info about customer ---" << '\n' << endl;
 			cout << "Enter customerID:";
 			cin >> customerIDCase;
 
 			clearScreen();
 
-			cout << "Info about customer: " << customerIDCase << endl;
+			cout << "--- Info about customer ---" << '\n' << endl;
 			mediaStore.getInfoAboutCustomer(customerIDCase);
 			break;
 		}
+
 		if (subChoice!=0)
 		{
 			cout << '\n' << "Press enter to continue...";
@@ -129,7 +132,7 @@ void storeHandler::showMediaMenu()
 	{
 		clearScreen();
 
-		cout << "--- Media menu ---" << '\n';
+		cout << "--- Media menu ---" << '\n' << endl;
 
 		cout << "1. Add media to store" << endl;
 		cout << "2. Remove media from store" << endl;
@@ -152,22 +155,28 @@ void storeHandler::showMediaMenu()
 			int mediaID;
 
 			clearScreen();
+
+			cout << "--- Remove media from the store ---" << '\n' << endl;
 			cout << "Enter the ID to be removed: ";
 			cin >> mediaID;
-			clearScreen();
+			
+			
 
 			if (mediaStore.removeMediaFromHandler(mediaID))
 			{
+				clearScreen();
+				cout << "--- Remove media from the store ---" << '\n' << endl;
 				cout << "Media with ID:" << mediaID << " succesfully removed from the store." << endl;
 			}
 			else {
+				clearScreen();
 				cout << "ERROR: Could not remove media with ID:" << mediaID << '\n' << "It's either currently rented or does not exist." << endl;
 			}
 			break;
 
 		case 3:
 			clearScreen();
-			cout << "All medias currently in the store: " << '\n' << endl;
+			cout << "--- List all medias ---" << '\n' << endl;
 			mediaStore.getAllMediaInStore();
 			break;
 		}
@@ -188,7 +197,7 @@ void storeHandler::showAddMediaMenu()
 	{
 		clearScreen();
 
-		cout << "--- Add media menu ---" << '\n';
+		cout << "--- Add media menu ---" << '\n' << endl;
 
 		cout << "1. Movie" << endl;
 		cout << "2. Book" << endl;
@@ -234,7 +243,7 @@ void storeHandler::showRentalMenu()
 	{
 		clearScreen();
 
-		cout << "--- Rental menu ---" << '\n';
+		cout << "--- Rental menu ---" << '\n' << endl;
 
 		cout << "1. Create a rental" << endl;
 		cout << "2. Return rental" << endl;
@@ -259,6 +268,9 @@ void storeHandler::showRentalMenu()
 			break;
 
 		case 3:
+			clearScreen();
+			cout << "--- List all rentals ---" << '\n' << endl;
+
 			mediaStore.getAllRentalsFromFile();
 			break;
 		}
@@ -362,6 +374,8 @@ void storeHandler::removeCustomerCase()
 		cout << '\n' << "ERROR: Customer does not exists or could not be removed..." << endl;
 	}
 	else {
+		clearScreen();
+		cout << "-- Remove a customer --" << endl;
 		cout << '\n' << "Customer removed succesfully from the system." << endl;
 	}
 }
