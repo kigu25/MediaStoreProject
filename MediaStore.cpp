@@ -381,7 +381,7 @@ void MediaStore::saveCustomerToFile(Customer* newCustomer)
 	if (fileHandler.is_open())
 	{
 		fileHandler << newCustomer->getCustomerID() << ";" << newCustomer->getFirstname() << ";" << newCustomer->getSurname() << ";"
-			<< newCustomer->getAge() << ";" << endl; // TODO: ADD NrOfRentals later.
+			<< newCustomer->getAge() << ";" << endl;
 
 		fileHandler.close();
 	}
