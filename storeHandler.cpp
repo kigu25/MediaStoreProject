@@ -201,7 +201,7 @@ void storeHandler::showAddMediaMenu()
 
 		cout << "1. Movie" << endl;
 		cout << "2. Book" << endl;
-		cout << "3. Audiobook" << endl;
+		cout << "3. Audiobook" << '\n' << endl;
 		cout << "0. Back" << endl;
 
 		cout << '\n' << "What do you want to add? : ";
@@ -328,7 +328,16 @@ void storeHandler::addCustomerCase()
 	{
 		if (!isalpha(c))
 		{
-			cout << '\n' << "ERROR: Only use alphabetical letters when entering name!" << endl;
+			cout << '\n' << "ERROR: Only use alphabetical letters! " << '\n' << "You entered firstname : " << firstName << endl;
+			return;
+		}
+	}
+
+	for (char c : surname)
+	{
+		if (!isalpha(c))
+		{
+			cout << '\n' << "ERROR: Only use alphabetical letters! " << '\n' << "You entered surname: " << surname << endl;
 			return;
 		}
 	}

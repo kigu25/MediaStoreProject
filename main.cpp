@@ -17,12 +17,12 @@ int main() {
 	MediaStore store1(handler1);
 	storeHandler storeHandler(store1);
 
-
 	store1.loadAllMediaFromFile();
 	store1.loadAllCustomersFromFile();
 	store1.loadAllRentalsFromFile();
-	storeHandler.storeLoop();
 
+
+	storeHandler.storeLoop();
 
 	return 0;
 }
