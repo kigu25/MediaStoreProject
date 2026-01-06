@@ -208,27 +208,36 @@ bool MediaStore::createRental(int mediaID, int customerID)
 				expandArray();
 			}
 
+			Customer* customer = getCustomerIndex(customerID);
+			if (customer->getCustomerNrOfRentals() >= 2)
+			{
+				cout << "ERROR: Please return one of your active rentals before renting anything else!" << endl;
+				return false;
+			}
+			else {
+				customer->setCustomerRentals(customer->getCustomerNrOfRentals() + 1);
+			}
+			
 			pRentals[nrOfRentals] = new RentItem(customerID, mediaID);
 			nrOfRentals++;
 
-			Customer* customer = getCustomerIndex(customerID);
-			customer->setCustomerRentals(customer->getCustomerNrOfRentals() + 1);
-
 			saveRentalToFile(mediaID, customerID);
 
-			cout << "Succesfully rented media:" << mediaID << " to customer:"<< customerID << endl;
+			cout << "Succesfully rented" << endl;
+			mediaHandler.getInfoAboutMedia(mediaID);
+			cout << "To " << customer->getFirstname() << " " << customer->getSurname() << " ID:" << customerID << endl;
+			
 			return true;
 
 		} else {
-			cout << "ERROR: Customer does not exist in the system." << endl;
+			cout << "ERROR: Customer " << customerID << " does not exist in the system." << endl;
 			return false;
 		}
 
 	} else {
-		cout << "ERROR: Media " << mediaID << " already rented or does not exist." << endl;
+		cout << "ERROR: Media with ID:" << mediaID << " is already rented or does not exist." << endl;
 		return false;
 	}
-
 	return false;
 }
 
