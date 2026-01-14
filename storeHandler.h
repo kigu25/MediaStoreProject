@@ -9,8 +9,9 @@ class storeHandler {
 
 public:
 
-	storeHandler(MediaStore& mediaStore);
+	storeHandler();
 	~storeHandler();
+	void run();
 	void storeLoop();
 
 
@@ -35,5 +36,6 @@ private:
 
 	void clearScreen();
 	
-	MediaStore& mediaStore;
+	MediaHandler mediaHandler;
+	MediaStore mediaStore;
 };

@@ -13,16 +13,8 @@ int main() {
 	srand(time(NULL)); // Seeding for the random-function
 
 
-	MediaHandler handler1;
-	MediaStore store1(handler1);
-	storeHandler storeHandler(store1);
-
-	store1.loadAllMediaFromFile();
-	store1.loadAllCustomersFromFile();
-	store1.loadAllRentalsFromFile();
-
-
-	storeHandler.storeLoop();
+	storeHandler storeApp;
+	storeApp.run();
 
 	return 0;
 }

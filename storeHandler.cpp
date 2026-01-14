@@ -1,14 +1,25 @@
 #include "storeHandler.h"
 
-storeHandler::storeHandler(MediaStore& mediaStore) : mediaStore(mediaStore)
+storeHandler::storeHandler() : mediaHandler(), mediaStore(mediaHandler)
 {
 	this->running = true;
 	this->menuChoice = -1;
+
+	
 }
 
 
 storeHandler::~storeHandler()
 {
+}
+
+void storeHandler::run()
+{
+	mediaStore.loadAllMediaFromFile();
+	mediaStore.loadAllCustomersFromFile();
+	mediaStore.loadAllRentalsFromFile();
+
+	storeLoop();
 }
 
 
@@ -73,7 +84,7 @@ void storeHandler::showCustomerMenu()
 		cout << "1. Add customer" << endl;
 		cout << "2. Remove customer" << endl;
 		cout << "3. List all customers" << endl;
-		cout << "4. Get info aobut customer" << '\n' << endl;
+		cout << "4. Get info about customer" << '\n' << endl;
 		cout << "0. Back" << endl;
 
 		cout << '\n' << "What do you want to do? : ";
