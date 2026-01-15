@@ -377,7 +377,7 @@ void storeHandler::removeCustomerCase()
 	cin >> customerIDStr;
 
 
-	// Fail-safe if input is not correct.
+	// try-catch on inputs
 	try
 	{
 		customerID = stoi(customerIDStr);

@@ -9,8 +9,8 @@
 
 
 int main() {
-	_CrtSetDbgFlag(_CRTDBG_ALLOC_MEM_DF | _CRTDBG_LEAK_CHECK_DF); // MemoryLeak flag.
-	srand(time(NULL)); // Seeding for the random-function
+	_CrtSetDbgFlag(_CRTDBG_ALLOC_MEM_DF | _CRTDBG_LEAK_CHECK_DF); // MemoryLeak
+	srand(time(NULL)); // Seeding
 
 
 	storeHandler storeApp;

@@ -11,7 +11,7 @@ MediaStore::MediaStore(MediaHandler& mediaHandler) : mediaHandler(mediaHandler)
 	this->mediaSearchPath = "Data/media.txt";
 
 	pRentals = new RentItem * [rentalCapacity] {};
-	CustomerVector.reserve(10); //TODO: Vector
+	CustomerVector.reserve(10);
 
 }
 
@@ -36,9 +36,9 @@ bool MediaStore::addCustomer(string firstName, string surname, int age, int cust
 		return false;
 	}
 
-	Customer* newCustomer = new Customer(firstName, surname, age, customerID); // TODO: Dynamiskt minne
+	Customer* newCustomer = new Customer(firstName, surname, age, customerID);
 
-	CustomerVector.push_back(newCustomer); //TODO: Vector <customer*>
+	CustomerVector.push_back(newCustomer);
 	saveCustomerToFile(newCustomer);
 	return true;
 	
@@ -124,7 +124,7 @@ void MediaStore::getInfoAboutCustomer(int customerID) const
 
 bool MediaStore::addMovie(const string& title, const string& director, const string& genre, int playTime)
 {
-	Movie* newMovie = new Movie(title, director, genre, playTime); // TODO: Dynamiskt minne
+	Movie* newMovie = new Movie(title, director, genre, playTime);
 	if (!mediaHandler.addNewMedia(newMovie))
 	{
 		delete newMovie;
@@ -350,7 +350,7 @@ void MediaStore::listAllActiveRentals() const
 	}
 }
 
-void MediaStore::loadAllRentalsFromFile() //TODO: From file rental
+void MediaStore::loadAllRentalsFromFile()
 {
 	string line;
 
@@ -380,7 +380,7 @@ void MediaStore::loadAllRentalsFromFile() //TODO: From file rental
 	}
 }
 
-void MediaStore::saveCustomerToFile(Customer* newCustomer) //TODO: To file Customer
+void MediaStore::saveCustomerToFile(Customer* newCustomer)
 {
 	ofstream fileHandler(customerSearchPath, ios::app);
 	if (fileHandler.is_open())
@@ -441,7 +441,7 @@ void MediaStore::removeCustomerFromFile(int customerID)
 		}
 	}
 	else {
-		cout << "Could not open the files..." << endl;
+		cout << "Could not open the files..." << endl; // TODO: FIXA PILAR UML
 	}
 }
 
