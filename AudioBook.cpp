@@ -1,6 +1,7 @@
 #include "AudioBook.h"
 
-AudioBook::AudioBook(string title, string author, string genre, int playTime, int mediaID) : Media(title, genre, mediaID) 
+AudioBook::AudioBook(string title, string author, string genre, int playTime, int mediaID) 
+	: Media(title, genre, mediaID)
 {
 	this->author = author;
 	this->playTime = playTime;

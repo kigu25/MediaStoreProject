@@ -1,6 +1,7 @@
 #include "Book.h"
 
-Book::Book(string title, string author, string genre, int nrOfPages, int mediaID) : Media(title, genre, mediaID)
+Book::Book(string title, string author, string genre, int nrOfPages, int mediaID)
+    : Media(title, genre, mediaID)
 {
     this->author = author;
     this->nrOfPages = nrOfPages;

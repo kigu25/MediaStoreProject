@@ -1,6 +1,6 @@
 #include "Media.h"
 
-Media::Media(string title, string genre, int mediaID)
+Media::Media(string title, string genre, int mediaID) // 
 {
     this->title = title;
     this->genre = genre;

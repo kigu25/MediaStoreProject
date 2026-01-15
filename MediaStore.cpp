@@ -11,7 +11,7 @@ MediaStore::MediaStore(MediaHandler& mediaHandler) : mediaHandler(mediaHandler)
 	this->mediaSearchPath = "Data/media.txt";
 
 	pRentals = new RentItem * [rentalCapacity] {};
-	CustomerVector.reserve(10);
+	CustomerVector.reserve(10); //TODO: Vector
 
 }
 
@@ -36,9 +36,9 @@ bool MediaStore::addCustomer(string firstName, string surname, int age, int cust
 		return false;
 	}
 
-	Customer* newCustomer = new Customer(firstName, surname, age, customerID); 
+	Customer* newCustomer = new Customer(firstName, surname, age, customerID); // TODO: Dynamiskt minne
 
-	CustomerVector.push_back(newCustomer);
+	CustomerVector.push_back(newCustomer); //TODO: Vector <customer*>
 	saveCustomerToFile(newCustomer);
 	return true;
 	
@@ -124,7 +124,7 @@ void MediaStore::getInfoAboutCustomer(int customerID) const
 
 bool MediaStore::addMovie(const string& title, const string& director, const string& genre, int playTime)
 {
-	Movie* newMovie = new Movie(title, director, genre, playTime);
+	Movie* newMovie = new Movie(title, director, genre, playTime); // TODO: Dynamiskt minne
 	if (!mediaHandler.addNewMedia(newMovie))
 	{
 		delete newMovie;
@@ -350,7 +350,7 @@ void MediaStore::listAllActiveRentals() const
 	}
 }
 
-void MediaStore::loadAllRentalsFromFile()
+void MediaStore::loadAllRentalsFromFile() //TODO: From file rental
 {
 	string line;
 
@@ -380,7 +380,7 @@ void MediaStore::loadAllRentalsFromFile()
 	}
 }
 
-void MediaStore::saveCustomerToFile(Customer* newCustomer)
+void MediaStore::saveCustomerToFile(Customer* newCustomer) //TODO: To file Customer
 {
 	ofstream fileHandler(customerSearchPath, ios::app);
 	if (fileHandler.is_open())

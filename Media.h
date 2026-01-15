@@ -4,7 +4,8 @@
 #include <iostream>
 using namespace std;
 
-class Media {
+//TODO: Abstrakt basKlass
+class Media { 
 
 public:
 	Media(string title, string genre, int mediaID = 0);
@@ -20,7 +21,7 @@ public:
 	string getTitle() const;
 	string getGenre() const;
 
-	virtual string toString() const = 0;
+	virtual string toString() const = 0; //TODO: Dynamisk bindning
 
 
 private:
