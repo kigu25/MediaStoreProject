@@ -447,13 +447,14 @@ void storeHandler::addMovie()
 	clearScreen();
 	cout << "-- Add a movie to the store --" << '\n' << endl;
 
+	cin.ignore(1000, '\n');
 	cout << "Title:";
-	cin >> title;
+	getline(cin, title);
+	cout << "Director:";
+	getline(cin, director);
+
 	cout << "Genre:";
 	cin >> genre;
-	cout << "Director:";
-	cin >> director;
-	
 	cout << "Minutes:";
 	cin >> playTime;
 
@@ -478,13 +479,14 @@ void storeHandler::addBook()
 	clearScreen();
 	cout << "-- Add a book to the store --" << '\n' << endl;
 
-	cout << "-- Add Book --" << endl;
+	cin.ignore(1000, '\n');
 	cout << "\n" << "Title:";
-	cin >> title;
+	getline(cin, title);
+	cout << "Author:";
+	getline(cin, author);
+	
 	cout << "Genre:";
 	cin >> genre;
-	cout << "Author:";
-	cin >> author;
 	cout << "Number of pages:";
 	cin >> nrOfPages;
 
@@ -509,12 +511,14 @@ void storeHandler::addAudiobook()
 	clearScreen();
 	cout << "-- Add a audiobook to the store --" << '\n' << endl;
 
+	cin.ignore(1000, '\n');
 	cout << "\n" << "Title:";
-	cin >> title;
+	getline(cin, title);
+	cout << "Author:";
+	getline(cin, author);
+
 	cout << "Genre:";
 	cin >> genre;
-	cout << "Author:";
-	cin >> author;
 	cout << "Minutes:";
 	cin >> playTime;
 
