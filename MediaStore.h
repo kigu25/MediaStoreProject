@@ -38,16 +38,16 @@ public:
 	bool createRental(int mediaID, int customerID);
 	bool returnRental(int mediaID);
 
-	void saveRentalToFile(int mediaID, int customerID); 
-	void removeRentalFromFile(int mediaID);
+	void saveRentalToFile(int mediaID, int customerID) const; 
+	void removeRentalFromFile(int mediaID) const;
 	void listAllActiveRentals() const;
 	void loadAllRentalsFromFile();
 
-	void saveCustomerToFile(Customer* newCustomer);
+	void saveCustomerToFile(Customer* newCustomer) const;
 	void removeCustomerFromFile(int customerID);
 	void loadAllCustomersFromFile();
 
-	void saveMediaToFile(Media* newMedia);
+	void saveMediaToFile(Media* newMedia) const;
 	void removeMediaFromFile(int mediaID);
 	void loadAllMediaFromFile();
 	

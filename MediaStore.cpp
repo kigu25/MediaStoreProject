@@ -277,7 +277,7 @@ bool MediaStore::returnRental(int mediaID)
 		return false;
 }
 
-void MediaStore::saveRentalToFile(int mediaID, int customerID)
+void MediaStore::saveRentalToFile(int mediaID, int customerID) const
 {
 	ofstream fileHandler(rentalSearchPath, ios::app);
 	if (fileHandler.is_open())
@@ -291,7 +291,7 @@ void MediaStore::saveRentalToFile(int mediaID, int customerID)
 
 }
 
-void MediaStore::removeRentalFromFile(int mediaID)
+void MediaStore::removeRentalFromFile(int mediaID) const
 {
 	ifstream inReader(rentalSearchPath);
 	ofstream outReader("data/rentalsTemp.txt");
@@ -380,7 +380,7 @@ void MediaStore::loadAllRentalsFromFile()
 	}
 }
 
-void MediaStore::saveCustomerToFile(Customer* newCustomer)
+void MediaStore::saveCustomerToFile(Customer* newCustomer) const
 {
 	ofstream fileHandler(customerSearchPath, ios::app);
 	if (fileHandler.is_open())
@@ -481,7 +481,7 @@ void MediaStore::loadAllCustomersFromFile()
 	}
 }
 
-void MediaStore::saveMediaToFile(Media* newMedia)
+void MediaStore::saveMediaToFile(Media* newMedia) const
 {
 	string mediaType = "";
 
