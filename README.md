@@ -13,3 +13,7 @@ This is a rentSystem for a mediaStore
 * Unzip the project-folder
 * Check that the **/data** folder is in the project-folder **root**
 * Run the **mediaStoreProject.sln** file
+
+
+### Extras
+* The project is delivered with exampleData in the /data folder. You can either remove the text in those .txt files or keep them as they are.
