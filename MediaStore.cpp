@@ -104,7 +104,7 @@ void MediaStore::getInfoAboutCustomer(int customerID) const
 	Customer* customer = getCustomerIndex(customerID);
 	if (customer == nullptr)
 	{
-		cout << "Error: Please enter a valid customerID!";
+		cout << "Error: CustomerID " << customerID << " not found in the system, please enter a valid ID." << endl;
 		return;
 
 	} else {
@@ -209,7 +209,7 @@ bool MediaStore::createRental(int mediaID, int customerID)
 			}
 
 			Customer* customer = getCustomerIndex(customerID);
-			if (customer->getCustomerNrOfRentals() >= 2)
+			if (customer->getCustomerNrOfRentals() >= 3)
 			{
 				cout << "ERROR: Please return one of your active rentals before renting anything else!" << endl;
 				return false;
@@ -286,7 +286,7 @@ void MediaStore::saveRentalToFile(int mediaID, int customerID)
 		fileHandler.close();
 	}
 	else {
-		cout << "Could not open the file... please contact admin." << endl;
+		cout << "Could not open the rental.txt file... Make sure it exists in 'data' folder." << endl;
 	}
 
 }
@@ -327,7 +327,7 @@ void MediaStore::removeRentalFromFile(int mediaID)
 			remove("data/rentals.txt");
 			if (rename("data/rentalsTemp.txt", "data/rentals.txt") != 0)
 			{
-				cout << "ERROR: Could not rename rental files..." << endl;
+				cout << "ERROR: Could not rename rental file..." << endl;
 			}
 		}
 		else {
@@ -335,7 +335,7 @@ void MediaStore::removeRentalFromFile(int mediaID)
 		}
 	}
 	else {
-		cout << "Could not open the files..." << endl;
+		cout << "Could not open the rental.txt file... Make sure it exists in 'data' folder." << endl;
 	}
 }
 
@@ -375,7 +375,7 @@ void MediaStore::loadAllRentalsFromFile()
 		}
 	}
 	else {
-		cout << "Could not open the rentals.txt file..." << endl;
+		cout << "Could not open the rentals.txt file... Make sure it exists in 'data' folder." << endl;
 		return;
 	}
 }
@@ -391,7 +391,7 @@ void MediaStore::saveCustomerToFile(Customer* newCustomer)
 		fileHandler.close();
 	}
 	else {
-		cout << "Could not open the file... please contact admin." << endl;
+		cout << "Could not open the customer.txt file... Make sure it exists in 'data' folder." << endl;
 	}
 
 }
@@ -433,7 +433,7 @@ void MediaStore::removeCustomerFromFile(int customerID)
 			remove(customerSearchPath.c_str());
 			if (rename("data/customersTemp.txt", customerSearchPath.c_str()) != 0)
 			{
-				cout << "ERROR: Could not rename rental files..." << endl;
+				cout << "ERROR: Could not rename rental files... " << endl;
 			}
 		}
 		else {
@@ -441,7 +441,7 @@ void MediaStore::removeCustomerFromFile(int customerID)
 		}
 	}
 	else {
-		cout << "Could not open the files..." << endl; // TODO: FIXA PILAR UML
+		cout << "Could not open the customer.txt file... Make sure it exists in 'data' folder." << endl; // TODO: FIXA PILAR UML
 	}
 }
 
@@ -476,7 +476,7 @@ void MediaStore::loadAllCustomersFromFile()
 		}
 	}
 	else {
-		cout << "Could not open the customer.txt file..." << endl;
+		cout << "Could not open the customer.txt file... Make sure it exists in 'data' folder." << endl;
 		return;
 	}
 }
@@ -525,7 +525,7 @@ void MediaStore::saveMediaToFile(Media* newMedia)
 		fileHandler.close();
 	}
 	else {
-		cout << "Could not open the file... please contact admin." << endl;
+		cout << "Could not open the media.txt file... Make sure it exists in 'data' folder." << endl;
 	}
 }
 
@@ -566,7 +566,7 @@ void MediaStore::removeMediaFromFile(int mediaID)
 			remove(mediaSearchPath.c_str());
 			if (rename("data/mediaTEMP.txt", mediaSearchPath.c_str()) != 0)
 			{
-				cout << "ERROR: Could not rename rental files..." << endl;
+				cout << "ERROR: Could not rename rental file... contact admin" << endl;
 			}
 		}
 		else {
@@ -574,7 +574,7 @@ void MediaStore::removeMediaFromFile(int mediaID)
 		}
 	}
 	else {
-		cout << "Could not open the files..." << endl;
+		cout << "Could not open the rental.txt file... Make sure it exists in 'data' folder." << endl;
 	}
 }
 
@@ -614,7 +614,7 @@ void MediaStore::loadAllMediaFromFile()
 		}
 	}
 	else {
-		cout << "Could not open the media.txt file..." << endl;
+		cout << "Could not open the media.txt file... Make sure it exists in 'data' folder." << endl;
 		return;
 	}
 }
