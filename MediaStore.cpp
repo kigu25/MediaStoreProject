@@ -286,7 +286,7 @@ void MediaStore::saveRentalToFile(int mediaID, int customerID)
 		fileHandler.close();
 	}
 	else {
-		cout << "Could not open the rental.txt file... Make sure it exists in 'data' folder." << endl;
+		cout << "Could not open rental.txt... Make sure it exists in 'data' folder." << endl;
 	}
 
 }
@@ -335,7 +335,7 @@ void MediaStore::removeRentalFromFile(int mediaID)
 		}
 	}
 	else {
-		cout << "Could not open the rental.txt file... Make sure it exists in 'data' folder." << endl;
+		cout << "Could not open rental.txt... Make sure it exists in 'data' folder." << endl;
 	}
 }
 
@@ -375,7 +375,7 @@ void MediaStore::loadAllRentalsFromFile()
 		}
 	}
 	else {
-		cout << "Could not open the rentals.txt file... Make sure it exists in 'data' folder." << endl;
+		cout << "Could not open rentals.txt... Make sure it exists in 'data' folder." << endl;
 		return;
 	}
 }
@@ -391,7 +391,7 @@ void MediaStore::saveCustomerToFile(Customer* newCustomer)
 		fileHandler.close();
 	}
 	else {
-		cout << "Could not open the customer.txt file... Make sure it exists in 'data' folder." << endl;
+		cout << "Could not open customer.txt... Make sure it exists in 'data' folder." << endl;
 	}
 
 }
@@ -441,7 +441,7 @@ void MediaStore::removeCustomerFromFile(int customerID)
 		}
 	}
 	else {
-		cout << "Could not open the customer.txt file... Make sure it exists in 'data' folder." << endl; // TODO: FIXA PILAR UML
+		cout << "Could not open customer.txt... Make sure it exists in 'data' folder." << endl;
 	}
 }
 
@@ -476,7 +476,7 @@ void MediaStore::loadAllCustomersFromFile()
 		}
 	}
 	else {
-		cout << "Could not open the customer.txt file... Make sure it exists in 'data' folder." << endl;
+		cout << "Could not open customer.txt... Make sure it exists in 'data' folder." << endl;
 		return;
 	}
 }
@@ -525,7 +525,7 @@ void MediaStore::saveMediaToFile(Media* newMedia)
 		fileHandler.close();
 	}
 	else {
-		cout << "Could not open the media.txt file... Make sure it exists in 'data' folder." << endl;
+		cout << "Could not open media.txt... Make sure it exists in 'data' folder." << endl;
 	}
 }
 
@@ -574,7 +574,7 @@ void MediaStore::removeMediaFromFile(int mediaID)
 		}
 	}
 	else {
-		cout << "Could not open the rental.txt file... Make sure it exists in 'data' folder." << endl;
+		cout << "Could not open rental.txt... Make sure it exists in 'data' folder." << endl;
 	}
 }
 
@@ -614,7 +614,7 @@ void MediaStore::loadAllMediaFromFile()
 		}
 	}
 	else {
-		cout << "Could not open the media.txt file... Make sure it exists in 'data' folder." << endl;
+		cout << "Could not open media.txt... Make sure it exists in 'data' folder." << endl;
 		return;
 	}
 }
